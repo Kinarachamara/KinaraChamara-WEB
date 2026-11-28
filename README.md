@@ -1,26 +1,35 @@
 # Kinara Chamara — Portfolio
 
-Personal portfolio website (public). Free Class / LMS is separate and not linked from the public site.
+Personal portfolio website with a premium tech aesthetic. Light / Dark theme, responsive, smooth animations.
 
 ## Public pages
 
 - `index.html` — Home, About, Skills, Education, Vision
-- `contact.html` — Contact & social
+- `contact.html` — Contact, social links, WhatsApp form
+- `tools.html` — Tools showcase (featured + upcoming)
+
+## Nav
+
+Home · About · Skills · Contact · Tools
 
 ## Private / separate
 
-- `free-class.html` + `data.js` — Kinara LMS (open via direct URL only)
+- `free-class.html` + `data.js` — Kinara LMS (direct URL only)
+- `MyLove.html` — private
 
 ## Features
 
-- Light / Dark theme
+- Light / Dark theme (synced)
 - Mobile menu
+- Tech grid background + glow accents
 - Smooth animations
-- Responsive layout
+- Fully responsive
 
 ## Run
 
 ```bash
-cd CPP
+cd web
 python3 -m http.server 8000
 ```
+
+Then open http://localhost:8000

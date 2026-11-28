@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="description" content="Tools & Utilities by Kinara Chamara">
+  <title>Tools — Kinara Chamara</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+
+  <style>
+    .tools-search {
+      max-width: 650px;
+      margin: 30px auto 25px;
+      position: relative;
+    }
+
+    .tools-search input {
+      width: 100%;
+      padding: 17px 20px 17px 50px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: .25s;
+    }
+
+    .tools-search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 19px;
+      pointer-events: none;
+    }
+
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      padding: 9px 17px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .tool-card {
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    a.tool-card {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .tool-card.coming-soon {
+      opacity: .8;
+    }
+
+    .tool-status {
+      white-space: nowrap;
+    }
+
+    .tool-card[hidden],
+    .tools-category[hidden] {
+      display: none !important;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 45px 15px;
+      color: var(--text-muted, #888);
+    }
+
+    .no-results.show {
+      display: block;
+    }
+
+    /* JSON Formatter Demo */
+
+    .json-demo {
+      margin-top: 15px;
+      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .json-demo textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: monospace;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .json-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .json-actions button {
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    .json-actions button.secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .json-message {
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .json-message.error {
+      color: #ef4444;
+    }
+
+    .json-message.success {
+      color: #22c55e;
+    }
+
+    .json-output {
+      margin-top: 12px;
+      padding: 13px;
+      background: var(--bg);
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      font-family: monospace;
+    }
+
+    @media(max-width:600px) {
+      .filter-buttons {
+        gap: 7px;
+      }
+
+      .filter-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">K</div>
+      <span>Kinara Chamara</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="contact.html">Contact</a>
+      <a href="tools.html" class="active">Tools</a>
+    </nav>
+
+    <div class="header-right">
+      <button class="theme-toggle" type="button"
+        aria-label="Toggle theme" title="Dark mode">🌙</button>
+      <button class="menu-btn" type="button"
+        aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>My Tools <span style="color:var(--accent)">.</span></h1>
+    <p>
+      A collection of useful utilities, developer tools,
+      and experiments built to make everyday work easier.
+    </p>
+  </div>
+
+  <!-- Search -->
+  <div class="tools-search">
+    <span class="search-icon">⌕</span>
+    <input
+      type="search"
+      id="toolSearch"
+      placeholder="Search tools... (e.g. JSON, Base64, AI)"
+      aria-label="Search tools"
+    >
+  </div>
+
+  <!-- Category Filters -->
+  <div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">All Tools</button>
+    <button class="filter-btn" data-filter="developer">Developer</button>
+    <button class="filter-btn" data-filter="ai">AI & Learning</button>
+    <button class="filter-btn" data-filter="design">Design</button>
+  </div>
+
+  <!-- Developer Tools -->
+  <section class="section tools-category" data-category="developer">
+
+    <div class="tools-grid">
+
+      <!-- BASE64 -->
+      <a href="tool/base64.html"
+        class="tool-card coming-soon"
+        data-name="base64 encoder decoder encoding"
+        style="text-decoration:none;color:inherit;">
+
+        <div class="tool-icon">📐</div>
+
+        <div class="tool-body">
+          <h3>Base64 Encoder</h3>
+          <p>Encode and decode Base64 strings easily. Fast and privacy-friendly.</p>
+
+          <div class="tool-meta">
+            <span>Encoding</span>
+            <span>Web</span>
+            <span class="tool-status">Open Tool →</span>
+          </div>
+        </div>
+
+      </a>
+
+
+      <!-- HASH -->
+      <div class="tool-card coming-soon"
+        data-name="hash generator sha256 crypto security">
+        <div class="tool-icon">🔐</div>
+        <div class="tool-body">
+          <h3>Hash Generator</h3>
+          <p>Generate SHA-256 hashes for text and files directly in your browser.</p>
+          <div class="tool-meta">
+            <span>Crypto</span>
+            <span>Security</span>
+            <span class="tool-status">Coming soon</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AI & Learning -->
+  <section class="section tools-category" data-category="ai">
+
+    <div class="tools-grid">
+
+      <div class="tool-card coming-soon"
+        data-name="prompt playground ai prompts">
+        <div class="tool-icon">🤖</div>
+        <div class="tool-body">
+          <h3>Prompt Playground</h3>
+          <p>Experiment with AI prompts for coding, writing and learning.</p>
+          <div class="tool-meta">
+            <span>AI</span>
+            <span>Productivity</span>
+            <span class="tool-status">Coming soon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card coming-soon"
+        data-name="study timer pomodoro focus productivity">
+        <div class="tool-icon">📚</div>
+        <div class="tool-body">
+          <h3>Study Timer</h3>
+          <p>A simple Pomodoro timer to improve focus and productivity.</p>
+          <div class="tool-meta">
+            <span>Productivity</span>
+            <span>Education</span>
+            <span class="tool-status">Coming soon</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Design -->
+  <section class="section tools-category" data-category="design">
+
+    <div class="tools-grid">
+
+      <div class="tool-card coming-soon"
+        data-name="color palette studio colors css design">
+        <div class="tool-icon">🎨</div>
+        <div class="tool-body">
+          <h3>Color Palette Studio</h3>
+          <p>Generate beautiful color combinations and export CSS variables.</p>
+          <div class="tool-meta">
+            <span>Design</span>
+            <span>CSS</span>
+            <span class="tool-status">Coming soon</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="no-results" id="noResults">
+    <h2>🔍 No tools found</h2>
+    <p>Try another search keyword or category.</p>
+  </div>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="cta-band">
+      <h2>More tools coming soon!</h2>
+      <p>
+        I'm continuously building useful tools and utilities.
+        Stay tuned for new updates.
+      </p>
+      <a href="contact.html" class="btn">Suggest a Tool →</a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // JSON FORMATTER
+
+  function formatJSON() {
+    const input = document.getElementById("jsonInput").value;
+    const output = document.getElementById("jsonOutput");
+    const message = document.getElementById("jsonMessage");
+
+    try {
+      const parsed = JSON.parse(input);
+      output.textContent = JSON.stringify(parsed, null, 4);
+      message.textContent = "✓ Valid JSON formatted successfully!";
+      message.className = "json-message success";
+    } catch (error) {
+      output.textContent = "";
+      message.textContent = "✕ Invalid JSON: " + error.message;
+      message.className = "json-message error";
+    }
+  }
+
+  function minifyJSON() {
+    const input = document.getElementById("jsonInput").value;
+    const output = document.getElementById("jsonOutput");
+    const message = document.getElementById("jsonMessage");
+
+    try {
+      output.textContent = JSON.stringify(JSON.parse(input));
+      message.textContent = "✓ JSON minified successfully!";
+      message.className = "json-message success";
+    } catch (error) {
+      message.textContent = "✕ Invalid JSON: " + error.message;
+      message.className = "json-message error";
+    }
+  }
+
+  function clearJSON() {
+    document.getElementById("jsonInput").value = "";
+    document.getElementById("jsonOutput").textContent = "";
+    document.getElementById("jsonMessage").textContent = "";
+  }
+
+  function copyJSON() {
+    const output = document.getElementById("jsonOutput");
+
+    if (!output.textContent ||
+        output.textContent === "Formatted JSON will appear here...") {
+      return;
+    }
+
+    navigator.clipboard.writeText(output.textContent)
+      .then(() => {
+        const message = document.getElementById("jsonMessage");
+        message.textContent = "✓ Copied to clipboard!";
+        message.className = "json-message success";
+      })
+      .catch(() => {
+        const message = document.getElementById("jsonMessage");
+        message.textContent = "Unable to copy. Please copy manually.";
+        message.className = "json-message error";
+      });
+  }
+
+
+  // SEARCH AND CATEGORY FILTER
+
+  const searchInput = document.getElementById("toolSearch");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".tool-card");
+  const sections = document.querySelectorAll(".tools-category");
+  const noResults = document.getElementById("noResults");
+
+  let activeFilter = "all";
+
+  function filterTools() {
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const name = card.dataset.name.toLowerCase();
+      const title = card.querySelector("h3").textContent.toLowerCase();
+      const description = card.querySelector("p").textContent.toLowerCase();
+
+      const matchesSearch =
+        name.includes(query) ||
+        title.includes(query) ||
+        description.includes(query);
+
+      const category = card.closest(".tools-category").dataset.category;
+      const matchesCategory =
+        activeFilter === "all" || category === activeFilter;
+
+      const visible = matchesSearch && matchesCategory;
+
+      card.hidden = !visible;
+
+      if (visible) visibleCount++;
+    });
+
+    sections.forEach(section => {
+      const visibleCards = section.querySelectorAll(
+        ".tool-card:not([hidden])"
+      );
+
+      section.hidden = visibleCards.length === 0;
+    });
+
+    noResults.classList.toggle("show", visibleCount === 0);
+  }
+
+  searchInput.addEventListener("input", filterTools);
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach(btn => btn.classList.remove("active"));
+
+      button.classList.add("active");
+      activeFilter = button.dataset.filter;
+
+      filterTools();
+    });
+  });
+
+  // Initial state
+  filterTools();
+</script>
+
+<script src="js/schema.js"></script>
+<script src="js/footer.js"></script>
+
+</body>
+</html>
