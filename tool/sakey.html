@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6366f1">
+<meta name="description" content="Sakey — Unlock Your Friend, an Android application project by Kinara Chamara.">
+<title>Sakey — Unlock Your Friend | Kinara Chamara</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+
+<style>
+.sakey-wrap {
+  max-width: 900px;
+  margin: 35px auto 55px;
+}
+.sakey-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(99,102,241,.20), transparent 35%),
+    radial-gradient(circle at 10% 90%, rgba(14,165,233,.12), transparent 35%),
+    var(--card);
+}
+.sakey-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  color: white;
+  font-size: 30px;
+  background: linear-gradient(135deg, #6366f1, #0ea5e9);
+  box-shadow: 0 12px 30px rgba(99,102,241,.25);
+}
+.sakey-hero h2 {
+  margin: 0 0 10px;
+  font-size: clamp(27px, 5vw, 42px);
+  letter-spacing: -1.2px;
+}
+.sakey-hero p {
+  max-width: 680px;
+  color: var(--text-muted, #888);
+  line-height: 1.8;
+  margin: 0;
+}
+.sakey-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+.sakey-tags span, .tech-list span {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--bg);
+  font-size: 12px;
+}
+.sakey-section {
+  margin-top: 24px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+.sakey-section h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+.sakey-section p {
+  color: var(--text-muted, #888);
+  line-height: 1.8;
+  margin: 0;
+}
+.sakey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 16px;
+}
+.sakey-feature {
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.sakey-feature strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.sakey-feature p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+.sakey-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+.detail-item {
+  padding: 14px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.detail-item small {
+  display: block;
+  color: var(--text-muted, #888);
+  margin-bottom: 5px;
+}
+.detail-item strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.sakey-note {
+  margin-top: 16px !important;
+  padding: 13px 15px;
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  background: var(--bg);
+  font-size: 13px;
+}
+.sakey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.sakey-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--accent);
+  color: white;
+}
+.sakey-actions a.secondary {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+@media(max-width:600px) {
+  .sakey-hero, .sakey-section { padding: 21px; }
+  .sakey-grid, .sakey-details { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-mark">K</div>
+      <span>Kinara Chamara</span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../tools.html" class="active">Tools</a>
+    </nav>
+    <div class="header-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Dark mode">🌙</button>
+      <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="page-header">
+    <h1>Sakey <span style="color:var(--accent)">.</span></h1>
+    <p>Unlock Your Friend — Android application project</p>
+  </div>
+
+  <main class="sakey-wrap">
+    <section class="sakey-hero">
+      <div class="sakey-mark" aria-hidden="true">🔐</div>
+      <h2>Sakey — Unlock Your Friend</h2>
+      <p>
+        Sakey is an Android application project by Kinara Chamara, built around
+        a friend-based unlocking concept. The project explores mobile
+        interaction through camera integration, image processing and
+        Firebase-powered application functionality.
+      </p>
+      <div class="sakey-tags">
+        <span>Android Application</span>
+        <span>Personal Project</span>
+        <span>In Development</span>
+      </div>
+    </section>
+
+    <section class="sakey-section">
+      <h3>About the Project</h3>
+      <p>
+        Sakey, named around the idea “Unlock Your Friend”, is an experimental
+        mobile app that brings together Android development and connected
+        application technologies. It is being developed with Kotlin and
+        Jetpack Compose, with camera and OpenCV components alongside Firebase
+        integration.
+      </p>
+    </section>
+
+    <section class="sakey-section">
+      <h3>Core Technologies</h3>
+      <p>The project uses the following technologies and development tools:</p>
+      <div class="tech-list">
+        <span>Kotlin</span>
+        <span>Android Studio</span>
+        <span>Jetpack Compose</span>
+        <span>Firebase</span>
+        <span>OpenCV</span>
+        <span>Android Camera</span>
+      </div>
+    </section>
+
+    <section class="sakey-section">
+      <h3>Project Components</h3>
+      <div class="sakey-grid">
+        <div class="sakey-feature">
+          <strong>📱 Android Application</strong>
+          <p>Native Android app development using Kotlin and Jetpack Compose.</p>
+        </div>
+        <div class="sakey-feature">
+          <strong>📷 Camera Integration</strong>
+          <p>Camera functionality is part of the app’s interaction workflow.</p>
+        </div>
+        <div class="sakey-feature">
+          <strong>🧩 Image Processing</strong>
+          <p>OpenCV is included for image-processing-related functionality.</p>
+        </div>
+        <div class="sakey-feature">
+          <strong>☁️ Firebase</strong>
+          <p>Firebase integration supports the app’s connected functionality.</p>
+        </div>
+      </div>
+      <p class="sakey-note">
+        Note: Sakey is presented here as a development project. Specific
+        recognition methods, security guarantees and release availability are
+        not claimed on this page.
+      </p>
+    </section>
+
+    <section class="sakey-section">
+      <h3>Project Details</h3>
+      <div class="sakey-details">
+        <div class="detail-item">
+          <small>Project Name</small>
+          <strong>Sakey</strong>
+        </div>
+        <div class="detail-item">
+          <small>Developer</small>
+          <strong>Kinara Chamara</strong>
+        </div>
+        <div class="detail-item">
+          <small>Platform</small>
+          <strong>Android</strong>
+        </div>
+        <div class="detail-item">
+          <small>Package Name</small>
+          <strong>com.kinarachamara.sakey</strong>
+        </div>
+        <div class="detail-item">
+          <small>Development Status</small>
+          <strong>In Development</strong>
+        </div>
+        <div class="detail-item">
+          <small>Category</small>
+          <strong>Mobile Application</strong>
+        </div>
+      </div>
+      <div class="sakey-actions">
+        <a class="secondary" href="../tools.html">← Back to Tools</a>
+        <a href="../contact.html">Contact the Developer →</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../js/schema.js"></script>
+<script src="../js/footer.js"></script>
+</body>
+</html>
