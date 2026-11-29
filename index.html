@@ -42,7 +42,7 @@
     <section class="hero">
       <div class="avatar-wrap">
         <div class="avatar-ring" aria-hidden="true"></div>
-        <img src="profile.jpg" alt="Kinara Chamara" class="avatar" width="148" height="148">
+        <img id="profile-avatar" src="profile.jpg" alt="Kinara Chamara" class="avatar" width="148" height="148">
       </div>
 
       <div class="badge">Available for opportunities</div>
@@ -197,6 +197,27 @@
 
   <script src="js/footer.js"></script>
   <script>
+  // Random profile photo on each page load / refresh
+  (function () {
+    const profilePhotos = [
+      "profiles/pic1.jpg",
+      "profiles/pic2.jpg",
+      "profiles/pic3.jpg",
+      "profiles/pic4.jpg",
+      "profiles/pic5.jpg"
+    ];
+    const avatar = document.getElementById("profile-avatar");
+    if (avatar && profilePhotos.length) {
+      const pick = profilePhotos[Math.floor(Math.random() * profilePhotos.length)];
+      avatar.src = pick;
+      // fallback to original if chosen file is missing
+      avatar.onerror = function () {
+        this.onerror = null;
+        this.src = "profile.jpg";
+      };
+    }
+  })();
+
   const navLinks = document.querySelectorAll(".nav a");
 
   navLinks.forEach(link => {
