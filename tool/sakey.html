@@ -1,168 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6366f1">
-<meta name="description" content="Sakey — Unlock Your Friend, an Android application project by Kinara Chamara.">
-<title>Sakey — Unlock Your Friend | Kinara Chamara</title>
-<link rel="stylesheet" href="../css/style.css">
-<script src="../js/theme.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="description" content="Sakey — Unlock Your Friend, an Android application project by Kinara Chamara.">
+  <title>Sakey — Unlock Your Friend | Kinara Chamara</title>
 
-<style>
-.sakey-wrap {
-  max-width: 900px;
-  margin: 35px auto 55px;
-}
-.sakey-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 34px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(99,102,241,.20), transparent 35%),
-    radial-gradient(circle at 10% 90%, rgba(14,165,233,.12), transparent 35%),
-    var(--card);
-}
-.sakey-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 66px;
-  height: 66px;
-  margin-bottom: 18px;
-  border-radius: 18px;
-  color: white;
-  font-size: 30px;
-  background: linear-gradient(135deg, #6366f1, #0ea5e9);
-  box-shadow: 0 12px 30px rgba(99,102,241,.25);
-}
-.sakey-hero h2 {
-  margin: 0 0 10px;
-  font-size: clamp(27px, 5vw, 42px);
-  letter-spacing: -1.2px;
-}
-.sakey-hero p {
-  max-width: 680px;
-  color: var(--text-muted, #888);
-  line-height: 1.8;
-  margin: 0;
-}
-.sakey-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 22px;
-}
-.sakey-tags span, .tech-list span {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 12px;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  background: var(--bg);
-  font-size: 12px;
-}
-.sakey-section {
-  margin-top: 24px;
-  padding: 25px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--card);
-}
-.sakey-section h3 {
-  margin: 0 0 12px;
-  font-size: 19px;
-}
-.sakey-section p {
-  color: var(--text-muted, #888);
-  line-height: 1.8;
-  margin: 0;
-}
-.sakey-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-  margin-top: 16px;
-}
-.sakey-feature {
-  padding: 17px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-}
-.sakey-feature strong {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-}
-.sakey-feature p {
-  font-size: 13px;
-  line-height: 1.65;
-}
-.tech-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 14px;
-}
-.sakey-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 15px;
-}
-.detail-item {
-  padding: 14px;
-  border-radius: 11px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-}
-.detail-item small {
-  display: block;
-  color: var(--text-muted, #888);
-  margin-bottom: 5px;
-}
-.detail-item strong {
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.sakey-note {
-  margin-top: 16px !important;
-  padding: 13px 15px;
-  border-left: 3px solid var(--accent);
-  border-radius: 7px;
-  background: var(--bg);
-  font-size: 13px;
-}
-.sakey-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
-}
-.sakey-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 17px;
-  border-radius: 9px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  background: var(--accent);
-  color: white;
-}
-.sakey-actions a.secondary {
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
-}
-@media(max-width:600px) {
-  .sakey-hero, .sakey-section { padding: 21px; }
-  .sakey-grid, .sakey-details { grid-template-columns: 1fr; }
-}
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+
+  <style>
+    .sakey-wrap {
+      max-width: 920px;
+      margin: 10px auto 60px;
+    }
+
+    /* Hero */
+    .sakey-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 40px 36px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(99,102,241,.22), transparent 38%),
+        radial-gradient(circle at 8% 92%, rgba(14,165,233,.14), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(139,92,246,.06), transparent 60%),
+        var(--card);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .sakey-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(99,102,241,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+      pointer-events: none;
+    }
+
+    .sakey-icon-wrap {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 22px;
+    }
+
+    .sakey-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 26px;
+      object-fit: cover;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.08),
+        0 18px 40px rgba(15, 23, 42, 0.22),
+        0 0 50px rgba(99,102,241,.25);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .sakey-icon-wrap:hover .sakey-icon {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.1),
+        0 24px 50px rgba(15, 23, 42, 0.28),
+        0 0 60px rgba(99,102,241,.35);
+    }
+
+    .sakey-icon-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 30px;
+      background: var(--gradient);
+      opacity: .35;
+      filter: blur(10px);
+      z-index: -1;
+    }
+
+    .sakey-hero h2 {
+      position: relative;
+      margin: 0 0 8px;
+      font-size: clamp(28px, 5vw, 40px);
+      letter-spacing: -1.4px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .sakey-hero .tagline {
+      position: relative;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .sakey-hero > p {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .sakey-tags {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .sakey-tags span {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Download CTA */
+    .download-cta {
+      position: relative;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: none;
+      background: var(--gradient);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      cursor: not-allowed;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(99,102,241,.35);
+      transition: transform .25s ease, box-shadow .25s ease, opacity .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-download::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform .6s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(99,102,241,.45);
+    }
+
+    .btn-download:hover::after {
+      transform: translateX(120%);
+    }
+
+    .btn-download img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+
+    .btn-download .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      margin-left: 4px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.22);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .download-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .sakey-section {
+      margin-top: 20px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sakey-section h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sakey-section h3 .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gradient);
+      flex-shrink: 0;
+    }
+
+    .sakey-section > p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin: 0;
+      font-size: 14.5px;
+    }
+
+    .sakey-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .sakey-feature {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+
+    .sakey-feature:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(99,102,241,.12);
+    }
+
+    .sakey-feature .feat-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .sakey-feature strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14.5px;
+      font-weight: 650;
+    }
+
+    .sakey-feature p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .tech-list span {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .sakey-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .detail-item {
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .detail-item small {
+      display: block;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .detail-item strong {
+      font-size: 14px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .sakey-note {
+      margin-top: 18px !important;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent-soft);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .sakey-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .sakey-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all .2s ease;
+    }
+
+    .sakey-actions a.primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .sakey-actions a.primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .sakey-actions a.secondary {
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .sakey-actions a.secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Status pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+      margin-bottom: 14px;
+    }
+
+    .status-pill .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.6s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .45; transform: scale(0.85); }
+    }
+
+    @media (max-width: 640px) {
+      .sakey-hero { padding: 28px 20px; }
+      .sakey-section { padding: 20px; }
+      .sakey-grid, .sakey-details { grid-template-columns: 1fr; }
+      .sakey-icon-wrap, .sakey-icon { width: 92px; height: 92px; }
+      .sakey-icon { border-radius: 22px; }
+      .btn-download { padding: 13px 20px; font-size: 14.5px; width: 100%; justify-content: center; }
+    }
+  </style>
 </head>
 
 <body>
@@ -193,35 +450,60 @@
   </div>
 
   <main class="sakey-wrap">
+
+    <!-- Hero -->
     <section class="sakey-hero">
-      <div class="sakey-mark" aria-hidden="true">🔐</div>
+      <div class="sakey-icon-wrap">
+        <div class="sakey-icon-ring" aria-hidden="true"></div>
+        <img class="sakey-icon" src="../sakey_logo_clean.png" alt="Sakey App Icon" width="110" height="110">
+      </div>
+
+      <div class="status-pill">
+        <span class="pulse" aria-hidden="true"></span>
+        In Development
+      </div>
+
       <h2>Sakey — Unlock Your Friend</h2>
+      <div class="tagline">Friend-based unlocking, reimagined</div>
       <p>
-        Sakey is an Android application project by Kinara Chamara, built around
-        a friend-based unlocking concept. The project explores mobile
-        interaction through camera integration, image processing and
-        Firebase-powered application functionality.
+        Sakey is an Android application by Kinara Chamara built around a
+        friend-based unlocking concept. It explores mobile interaction through
+        camera integration, image processing, and Firebase-powered functionality.
       </p>
+
       <div class="sakey-tags">
         <span>Android Application</span>
+        <span>Kotlin</span>
+        <span>Jetpack Compose</span>
         <span>Personal Project</span>
-        <span>In Development</span>
+      </div>
+
+      <!-- Download App Button -->
+      <div class="download-cta">
+        <a href="#" class="btn-download" id="downloadAppBtn" aria-disabled="true" title="Coming Soon">
+          <img src="../sakey_logo_clean.png" alt="" width="28" height="28">
+          <span>Download App</span>
+          <span class="coming-soon-badge">Coming Soon</span>
+        </a>
+        <p class="download-note">APK / Play Store link will appear here when the app is ready.</p>
       </div>
     </section>
 
+    <!-- About -->
     <section class="sakey-section">
-      <h3>About the Project</h3>
+      <h3><span class="dot"></span> About the Project</h3>
       <p>
         Sakey, named around the idea “Unlock Your Friend”, is an experimental
-        mobile app that brings together Android development and connected
+        mobile app that brings together modern Android development and connected
         application technologies. It is being developed with Kotlin and
         Jetpack Compose, with camera and OpenCV components alongside Firebase
-        integration.
+        integration — all focused on a smooth, privacy-aware friend unlock experience.
       </p>
     </section>
 
+    <!-- Tech -->
     <section class="sakey-section">
-      <h3>Core Technologies</h3>
+      <h3><span class="dot"></span> Core Technologies</h3>
       <p>The project uses the following technologies and development tools:</p>
       <div class="tech-list">
         <span>Kotlin</span>
@@ -229,39 +511,45 @@
         <span>Jetpack Compose</span>
         <span>Firebase</span>
         <span>OpenCV</span>
-        <span>Android Camera</span>
+        <span>Android Camera API</span>
       </div>
     </section>
 
+    <!-- Features -->
     <section class="sakey-section">
-      <h3>Project Components</h3>
+      <h3><span class="dot"></span> Project Components</h3>
       <div class="sakey-grid">
         <div class="sakey-feature">
-          <strong>📱 Android Application</strong>
-          <p>Native Android app development using Kotlin and Jetpack Compose.</p>
+          <div class="feat-icon">📱</div>
+          <strong>Android Application</strong>
+          <p>Native Android app development using Kotlin and Jetpack Compose for a modern UI.</p>
         </div>
         <div class="sakey-feature">
-          <strong>📷 Camera Integration</strong>
-          <p>Camera functionality is part of the app’s interaction workflow.</p>
+          <div class="feat-icon">📷</div>
+          <strong>Camera Integration</strong>
+          <p>Camera functionality is part of the app’s interaction and unlock workflow.</p>
         </div>
         <div class="sakey-feature">
-          <strong>🧩 Image Processing</strong>
-          <p>OpenCV is included for image-processing-related functionality.</p>
+          <div class="feat-icon">🧩</div>
+          <strong>Image Processing</strong>
+          <p>OpenCV is included for image-processing-related features and analysis.</p>
         </div>
         <div class="sakey-feature">
-          <strong>☁️ Firebase</strong>
-          <p>Firebase integration supports the app’s connected functionality.</p>
+          <div class="feat-icon">☁️</div>
+          <strong>Firebase Backend</strong>
+          <p>Firebase integration supports connected functionality and data sync.</p>
         </div>
       </div>
       <p class="sakey-note">
         Note: Sakey is presented here as a development project. Specific
-        recognition methods, security guarantees and release availability are
+        recognition methods, security guarantees, and release availability are
         not claimed on this page.
       </p>
     </section>
 
+    <!-- Details -->
     <section class="sakey-section">
-      <h3>Project Details</h3>
+      <h3><span class="dot"></span> Project Details</h3>
       <div class="sakey-details">
         <div class="detail-item">
           <small>Project Name</small>
@@ -288,15 +576,23 @@
           <strong>Mobile Application</strong>
         </div>
       </div>
+
       <div class="sakey-actions">
         <a class="secondary" href="../tools.html">← Back to Tools</a>
-        <a href="../contact.html">Contact the Developer →</a>
+        <a class="primary" href="../contact.html">Contact the Developer →</a>
       </div>
     </section>
+
   </main>
 </div>
 
 <script src="../js/schema.js"></script>
 <script src="../js/footer.js"></script>
+<script>
+  // Prevent accidental navigation on Coming Soon button
+  document.getElementById("downloadAppBtn")?.addEventListener("click", function (e) {
+    e.preventDefault();
+  });
+</script>
 </body>
 </html>
