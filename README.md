@@ -1,16 +1,27 @@
 # Kinara Chamara — Portfolio
 
-Personal portfolio website with a premium tech aesthetic. Light / Dark theme, responsive, smooth animations.
+Personal portfolio website with a premium tech aesthetic.  
+Light / Dark theme · Fully responsive · Smooth animations · Unified design system
 
 ## Public pages
 
-- `index.html` — Home, About, Skills, Education, Vision
-- `contact.html` — Contact, social links, WhatsApp form
-- `tools.html` — Tools showcase (featured + upcoming)
+| Page | Description |
+|------|-------------|
+| `index.html` | Home, About, Skills, Education, Vision |
+| `contact.html` | Contact, social links, WhatsApp |
+| `tools.html` | Tools showcase (Base64, Sakey, Free Classes…) |
+| `tool/sakey.html` | **Sakey** — Unlock Your Friend (Android app project) |
+| `tool/base64.html` | Base64 Encoder / Decoder |
 
-## Nav
+## Navigation
 
 Home · About · Skills · Contact · Tools
+
+## Sakey App Page
+
+- Official app icon included (`sakey_logo_clean.png`)
+- **Download App** button with **Coming Soon** badge  
+  (replace the `href` on the button when the APK / Play Store link is ready)
 
 ## Private / separate
 
@@ -19,17 +30,17 @@ Home · About · Skills · Contact · Tools
 
 ## Features
 
-- Light / Dark theme (synced)
+- Shared light / dark theme (synced across all pages)
 - Mobile menu
 - Tech grid background + glow accents
-- Smooth animations
+- Consistent header, footer, cards, buttons
 - Fully responsive
 
-## Run
+## Run locally
 
 ```bash
-cd web
+cd KinaraChamara-WEB-main
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000
+Open → http://localhost:8000
