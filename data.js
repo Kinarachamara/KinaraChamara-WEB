@@ -343,7 +343,7 @@ const classData = [
             links: [
               { type: "pending", label: "▶ Video", url: "" },
               {
-                type: "pemding",
+                type: "pending",
                 label: "📄 Morning Paper 14",
                 url: ""
               },
