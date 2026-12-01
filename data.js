@@ -326,12 +326,25 @@ const classData = [
           {
             id: "ictr-d14",
             num: "14",
-            title: "Revision Day 14 (2026-11-24)",
+            title: "Revision Day 14 (2026-12-01)",
             links: [
               { type: "pending", label: "▶ Video", url: "" },
               {
-                type: "pending",
+                type: "pdf",
                 label: "📄 Morning Paper 13",
+                url: "https://drive.google.com/file/d/1d_2asT_WGnxIixNE4_WgrZ6F_degg84d/view?usp=drive_link"
+              },
+            ]
+          },
+          {
+            id: "ictr-d15",
+            num: "15",
+            title: "Revision Day 14 (2026-12-08)",
+            links: [
+              { type: "pending", label: "▶ Video", url: "" },
+              {
+                type: "pemding",
+                label: "📄 Morning Paper 14",
                 url: ""
               },
             ]
