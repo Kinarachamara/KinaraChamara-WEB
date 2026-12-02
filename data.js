@@ -339,12 +339,38 @@ const classData = [
           {
             id: "ictr-d15",
             num: "15",
-            title: "Revision Day 14 (2026-12-08)",
+            title: "Revision Day 15 (2026-12-08)",
             links: [
               { type: "pending", label: "▶ Video", url: "" },
               {
                 type: "pending",
                 label: "📄 Morning Paper 14",
+                url: ""
+              },
+            ]
+          },
+          {
+            id: "ictr-d16",
+            num: "16",
+            title: "Revision Day 16 (2026-12-15)",
+            links: [
+              { type: "pending", label: "▶ Video", url: "" },
+              {
+                type: "pending",
+                label: "📄 Morning Paper 15",
+                url: ""
+              },
+            ]
+          },
+          {
+            id: "ictr-d17",
+            num: "17",
+            title: "Revision Day 17 (2026-12-22)",
+            links: [
+              { type: "pending", label: "▶ Video", url: "" },
+              {
+                type: "pending",
+                label: "📄 Morning Paper 16",
                 url: ""
               },
             ]
