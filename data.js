@@ -1292,9 +1292,29 @@ const classData = [
           title: "November month tute set",
           links: [
             {
-              type: "pending",
-              label: "",
-              url: ""
+              type: "pdf",
+              label: "SFT Unit 09 - විද්‍යුතය.pdf",
+              url: "https://drive.google.com/file/d/1MrNjNtwPbcDG2w2aG2bnh__AdtN3Vy73/view?usp=drive_link"
+            },
+            {
+              type: "pdf",
+              label: "SFT Unit 10 - තාපය.pdf",
+              url: "https://drive.google.com/file/d/1EJINbcL7IAU-UG8UGe7qNhaa6OU2wEDt/view?usp=drive_link"
+            },
+            {
+              type: "pdf",
+              label: "චලිතය special note.pdf",
+              url: "https://drive.google.com/file/d/1eSf6wgsGaIjv5739HeY8aWNl5tG2HYYm/view?usp=drive_link"
+            },
+            {
+              type: "pdf",
+              label: "තාපය special paper.pdf",
+              url: "https://drive.google.com/file/d/1jvyuSiscb2dUWCwJdLGvvT0CaTvnit2V/view?usp=drive_link"
+            },
+            {
+              type: "file",
+              label: "paper set",
+              url: "https://drive.google.com/drive/folders/1v4fwuPKWwD3Yfzn2Z3TXMQ5ooBsP8CJz?usp=sharing"
             }
           ]
         },
@@ -1343,6 +1363,54 @@ const classData = [
               type: "video",
               label: "2027 - SFT | තාපය - Day 01 | Upul Weerasinghe",
               url: "https://www.youtube.com/live/cHERU04nXlk?si=yIJpH-zf-dkw9fyI"
+            }
+          ]
+        },
+        {
+          id: "upulweerasinghe-V005",
+          num: "05",
+          title: "2027 AL - විද්‍යුතය - Day 02 (2026/11/20) ",
+          links: [
+            {
+              type: "video",
+              label: "2027 - SFT | විද්‍යුතය - Day 02 | Upul Weerasinghe",
+              url: "https://www.youtube.com/live/1dYxhN6HiPk?si=flv2DkPd268mtWcW"
+            }
+          ]
+        },
+        {
+          id: "upulweerasinghe-V006",
+          num: "06",
+          title: "2027 AL - තාපය - Day 02 (2026/11/20) ",
+          links: [
+            {
+              type: "video",
+              label: "2027 - SFT | තාපය - Day 02 | Upul Weerasinghe",
+              url: "https://www.youtube.com/live/itU93bdsMks?si=JXaca0Eu_iqSp9cf"
+            }
+          ]
+        },
+        {
+          id: "upulweerasinghe-V007",
+          num: "07",
+          title: "2027 AL - විද්‍යුතය - Day 03 (2026/11/27) ",
+          links: [
+            {
+              type: "video",
+              label: "2027 - SFT | විද්‍යුතය - Day 03 | Upul Weerasinghe",
+              url: "https://www.youtube.com/live/BP-18AJYZOA?si=IEYRA_4ZL6c7o4pC"
+            }
+          ]
+        },
+        {
+          id: "upulweerasinghe-V008",
+          num: "08",
+          title: "2027 AL - තාපය - Day 03 (2026/11/27) ",
+          links: [
+            {
+              type: "video",
+              label: "2027 - SFT | තාපය - Day 03 | Upul Weerasinghe",
+              url: "https://www.youtube.com/live/-Mhlp9_ujY0?si=tyFL_Uiuoj-aDAEb"
             }
           ]
         },
