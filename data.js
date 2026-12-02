@@ -328,7 +328,7 @@ const classData = [
             num: "14",
             title: "Revision Day 14 (2026-12-01)",
             links: [
-              { type: "pending", label: "▶ Video", url: "" },
+              { type: "video", label: "▶ Video", url: "https://youtu.be/txwNNAHeBwU" },
               {
                 type: "pdf",
                 label: "📄 Morning Paper 13",
