@@ -2115,7 +2115,7 @@ const classData = [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/znQGE"
+              url: "https://kinarachamara.com/free-class#ETHADINWEEMA"
             }
           ]
         },
@@ -2127,7 +2127,7 @@ const classData = [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/sj1C3"
+              url: "https://kinarachamara.com/free-class#ETSAFETY"
             }
           ]
         },
@@ -2139,7 +2139,7 @@ const classData = [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/VbPrv"
+              url: "https://kinarachamara.com/free-class#ETCIVILENGINEERING"
             }
           ]
         },
@@ -2151,7 +2151,7 @@ const classData = [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/XgZ5V"
+              url: "https://kinarachamara.com/free-class#ETDRAWING"
             }
           ]
         },
@@ -2163,7 +2163,7 @@ const classData = [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://ln.run/wBXL7"
+              url: "https://kinarachamara.com/free-class#ETjalaKasala"
             }
           ]
         },
@@ -2175,7 +2175,7 @@ const classData = [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/2PZyx"
+              url: "https://kinarachamara.com/free-class#AUTOMOBILE"
             }
           ]
         },
@@ -2187,7 +2187,7 @@ const classData = [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://ln.run/kUOAY"
+              url: "https://kinarachamara.com/free-class#ETElectrical"
             }
           ]
         },
@@ -2199,55 +2199,43 @@ const classData = [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/WYq76"
-            }
-          ]
-        },
-        {
-          id: "free-SFT-paper",
-          num: "09",
-          title: "SFT - SFT Paper Discussion",
-          links: [
-            {
-              type: "video",
-              label: "▶ Free Class",
-              url: "https://shorturl.at/19umZ"
+              url: "https://kinarachamara.com/free-class#SFTIT"
             }
           ]
         },
         {
           id: "free-WyawasayakathwayaHaaKalamanakaranaya",
-          num: "10",
+          num: "09",
           title: "ET - ව්‍යවසායකත්වය හා කළමනාකරණය",
           links: [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/yULOe"
+              url: "https://kinarachamara.com/free-class#WyawasayakathwayaHaaKalamanakaranaya"
             }
           ]
         },
         {
           id: "free-ETElectronic",
-          num: "11",
+          num: "10",
           title: "ET – Electronic Recordings",
           links: [
             {
               type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/AADh0"
+              url: "https://kinarachamara.com/free-class#ETElectronic"
             }
           ]
         },
         {
           id: "free-polimar",
-          num: "12",
+          num: "11",
           title: "SFT – Polimar free lesson",
           links: [
             {
-              type: "pending",
+              type: "video",
               label: "▶ Free Class",
-              url: "https://shorturl.at/QPNbl"
+              url: "https://kinarachamara.com/free-class#sftR/polimar"
             }
           ]
         },
