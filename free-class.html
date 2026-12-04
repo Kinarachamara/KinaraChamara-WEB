@@ -1,3 +1,71 @@
 <!DOCTYPE html>
-<!-- See local repo for full file; loading snow + using original structure -->
-<html lang="si"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=https://raw.githubusercontent.com/Kinarachamara/KinaraChamara-WEB/main/free-class.html"><title>Redirect</title></head><body><script src="js/snow.js"></script><p>Loading...</p></body></html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinara LMS | Kinarachamara LMS | 2027 A/L ET ICT SFT Classes</title>
+<meta name="google-site-verification" content="4pAviiKALGBkpgnHKd7WqaTAMP8P7HYPdKV5N6A43WM" />
+<meta name="description" content="Kinara LMS / Kinarachamara LMS - 2027 A/L ET, ICT, SFT Classes. Complete class recordings, revision papers, notes and free resources for students.">
+<meta name="keywords" content="Kinara LMS, Kinarachamara LMS, 2027 A/L, ET Classes, ICT Classes, SFT Classes">
+<meta name="author" content="Kinara / Kinarachamara LMS">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kinara LMS | Kinarachamara LMS - 2027 A/L ET ICT SFT Classes">
+<meta property="og:description" content="2027 A/L ET, ICT, SFT complete class recordings, papers and resources.">
+<meta property="og:site_name" content="Kinara LMS">
+<meta property="og:url" content="https://kinarachamara.com/free-class.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/free-class.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <a href="index.html" class="logo">KINARA LMS • KINARACHAMARA LMS</a>
+      <h1>ET • ICT • SFT Classes 2027</h1>
+      <p class="sub">Kinara LMS • Recordings • Papers • Resources</p>
+    </div>
+    <div class="header-actions">
+      <a href="index.html" class="home-link">← Portfolio</a>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Home: subject grid -->
+  <section id="homePage" class="page active">
+    <div class="subject-grid" id="subjectGrid"></div>
+  </section>
+
+  <!-- Subject detail -->
+  <section id="subjectPage" class="page">
+    <div class="page-header">
+      <div class="page-title">
+        <h2 id="subjectTitle">Subject</h2>
+        <p id="subjectDescription">Recordings & Resources</p>
+      </div>
+    </div>
+    <div class="recording-list" id="recordingList"></div>
+  </section>
+
+  <!-- Single item -->
+  <section id="itemPage" class="page">
+    <div class="page-header">
+      <div class="page-title">
+        <h2 id="itemPageTitle">Item</h2>
+        <p id="itemPageDesc">Details</p>
+      </div>
+    </div>
+    <div id="singleItemContent"></div>
+  </section>
+</main>
+
+<footer class="site-footer">© 2026 Kinara Chamara · Kinara LMS / Kinarachamara LMS • 2027 A/L Students • Progress automatically saved</footer>
+<script src="data.js"></script>
+<script src="js/free-class-app.js"></script>
+<script src="js/snow.js"></script>
+</body>
+</html>
