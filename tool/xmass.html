@@ -1,311 +1,664 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Circuit Connect - Mini Game</title>
-<style>
-  #circuit-game-wrapper {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #0d1117;
-    color: #c9d1d9;
-    max-width: 420px;
-    margin: 20px auto;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #30363d;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    text-align: center;
-    user-select: none;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="description" content="Circuit Connect — Christmas Puzzle Game by Kinara Chamara">
+  <title>Circuit Connect ⚡ — Kinara Chamara</title>
 
-  #circuit-game-wrapper h2 {
-    margin: 0 0 8px 0;
-    color: #58a6ff;
-    font-size: 1.4rem;
-    letter-spacing: 0.5px;
-  }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
 
-  #circuit-game-wrapper p.subtitle {
-    margin: 0 0 15px 0;
-    font-size: 0.85rem;
-    color: #8b949e;
-  }
+  <style>
+    .game-page {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+    }
 
-  .status-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #161b22;
-    padding: 8px 15px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    border: 1px solid #21262d;
-    font-size: 0.9rem;
-  }
+    .game-hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
 
-  .grid-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    background: #161b22;
-    padding: 10px;
-    border-radius: 10px;
-    border: 1px solid #30363d;
-    margin: 0 auto 15px auto;
-    max-width: 300px;
-  }
+    .game-hero .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
 
-  .tile {
-    aspect-ratio: 1 / 1;
-    background: #0d1117;
-    border: 1px solid #21262d;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: transform 0.2s ease, background-color 0.2s;
-  }
+    .game-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      font-weight: 800;
+      margin: 0 0 8px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
-  .tile:hover {
-    border-color: #58a6ff;
-  }
+    .game-hero p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      max-width: 420px;
+      margin: 0 auto;
+    }
 
-  .tile svg {
-    width: 100%;
-    height: 100%;
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+    #circuit-game-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 22px 18px 26px;
+      text-align: center;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
 
-  .wire {
-    stroke: #484f58;
-    stroke-width: 12;
-    stroke-linecap: round;
-    fill: none;
-    transition: stroke 0.3s ease;
-  }
+    #circuit-game-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.12), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(34, 211, 238, 0.08), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-  .powered .wire {
-    stroke: #00f2fe;
-    filter: drop-shadow(0 0 5px #00f2fe);
-  }
+    #circuit-game-wrapper > * {
+      position: relative;
+      z-index: 1;
+    }
 
-  .btn-reset {
-    background: #238636;
-    color: #ffffff;
-    border: none;
-    padding: 10px 20px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-alt);
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
 
-  .btn-reset:hover {
-    background: #2ea043;
-  }
+    .status-bar span strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
 
-  #win-message {
-    display: none;
-    margin-top: 12px;
-    padding: 10px;
-    background: rgba(46, 160, 67, 0.15);
-    border: 1px solid #2ea043;
-    color: #3fb950;
-    border-radius: 6px;
-    font-weight: bold;
-    font-size: 0.95rem;
-  }
-</style>
+    .level-progress {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .level-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .level-dot.done {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.45);
+    }
+
+    .level-dot.current {
+      background: var(--accent);
+      transform: scale(1.25);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.55);
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin: 0 auto 18px;
+      max-width: 320px;
+    }
+
+    .tile {
+      aspect-ratio: 1 / 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.2s ease, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .tile:hover:not(.fixed) {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      transform: scale(1.04);
+    }
+
+    .tile.fixed {
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    .tile svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .wire {
+      stroke: #64748b;
+      stroke-width: 11;
+      stroke-linecap: round;
+      fill: none;
+      transition: stroke 0.3s ease, filter 0.3s;
+    }
+
+    [data-theme="dark"] .wire {
+      stroke: #475569;
+    }
+
+    .powered .wire {
+      stroke: #22d3ee;
+      filter: drop-shadow(0 0 6px #22d3ee);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-game {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-game:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-game.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-game.secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: none;
+    }
+
+    .btn-game.success {
+      background: var(--success);
+    }
+
+    .btn-game.success:hover {
+      background: #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    #win-message {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      color: var(--success);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .howto {
+      margin-top: 22px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .howto h3 {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+
+    .howto ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .howto li + li {
+      margin-top: 4px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+  </style>
 </head>
 <body>
 
-<div id="circuit-game-wrapper">
-  <h2>⚡ Circuit Connect</h2>
-  <p class="subtitle">වයර් කෑලි ක්ලික් කර කරකවා Battery එකේ සිට LED එකට කරන්ට් එක දෙන්න.</p>
-  
-  <div class="status-bar">
-    <span>Level: <strong id="level-display">1</strong></span>
-    <span>Moves: <strong id="moves-display">0</strong></span>
-  </div>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-mark">K</div>
+        <span>Kinara Chamara</span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../tools.html" class="active">Tools</a>
+      </nav>
+      <div class="header-right">
+        <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Dark mode">🌙</button>
+        <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
 
-  <div class="grid-container" id="grid"></div>
+  <main class="wrap game-page">
+    <a href="../tools.html" class="back-link">← Back to Tools</a>
 
-  <button class="btn-reset" id="action-btn" onclick="nextOrReset()">Reset Circuit</button>
-  <div id="win-message">💡 Circuit Complete! LED Powered!</div>
-</div>
+    <div class="game-hero">
+      <div class="badge">🎄 Christmas Special · Puzzle Game</div>
+      <h1>⚡ Circuit Connect</h1>
+      <p>
+        Rotate the wires and complete the circuit from the Battery to the LED.
+        Climb through multiple levels — each one gets trickier!
+      </p>
+    </div>
 
-<script>
-  const levels = [
-    // Level 1: 4x4 Grid
-    // Types: 'B' (Battery), 'L' (LED), 'I' (Straight), 'L_TURN' (Corner), 'T' (T-junction)
-    [
-      { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 },
-      { type: 'L_TURN', rot: 0 },          { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 },
-      { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 180 },
-      { type: 'L_TURN', rot: 270 },        { type: 'I', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L', rot: 0, fixed: true }
-    ],
-    // Level 2: 4x4 Grid
-    [
-      { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 },
-      { type: 'I', rot: 0 },               { type: 'T', rot: 180 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 270 },
-      { type: 'L_TURN', rot: 180 },        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
-      { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 270 }, { type: 'L', rot: 0, fixed: true }
-    ]
-  ];
+    <div id="circuit-game-wrapper">
+      <div class="status-bar">
+        <span>Level: <strong id="level-display">1</strong> / <strong id="total-levels">10</strong></span>
+        <span>Moves: <strong id="moves-display">0</strong></span>
+        <span>Best: <strong id="best-display">—</strong></span>
+      </div>
 
-  // Base connections at 0 degrees: [Top, Right, Bottom, Left]
-  const baseConnections = {
-    'B': [0, 1, 0, 0],      // Battery outputs Right
-    'L': [0, 0, 0, 1],      // LED inputs Left
-    'I': [0, 1, 0, 1],      // Horizontal wire
-    'L_TURN': [1, 1, 0, 0], // Top-Right corner
-    'T': [0, 1, 1, 1]       // Right-Bottom-Left T
-  };
+      <div class="level-progress" id="level-progress"></div>
 
-  let currentLevel = 0;
-  let moves = 0;
-  let board = [];
-  let isWon = false;
+      <div class="grid-container" id="grid"></div>
 
-  function initGame() {
-    moves = 0;
-    isWon = false;
-    document.getElementById('moves-display').innerText = moves;
-    document.getElementById('level-display').innerText = currentLevel + 1;
-    document.getElementById('win-message').style.display = 'none';
-    const btn = document.getElementById('action-btn');
-    btn.innerText = 'Reset Circuit';
-    btn.style.background = '#238636';
+      <div class="btn-row">
+        <button class="btn-game secondary" id="reset-btn" onclick="resetLevel()">Reset</button>
+        <button class="btn-game" id="action-btn" onclick="nextOrReset()">Reset Circuit</button>
+      </div>
 
-    // Deep copy level data
-    board = JSON.parse(JSON.stringify(levels[currentLevel]));
-    renderGrid();
-    checkPower();
-  }
+      <div id="win-message">💡 Circuit Complete! LED Powered!</div>
+    </div>
 
-  function getConnections(type, rot) {
-    let conn = [...baseConnections[type]];
-    let steps = (rot / 90) % 4;
-    for (let i = 0; i < steps; i++) {
-      conn.unshift(conn.pop()); // Rotate clockwise
-    }
-    return conn;
-  }
+    <div class="howto">
+      <h3>How to play</h3>
+      <ul>
+        <li>Click any rotatable tile to rotate it 90° clockwise.</li>
+        <li>Connect power from the <strong>Battery (5V)</strong> to the <strong>LED</strong>.</li>
+        <li>When the LED lights up, the circuit is complete — move to the next level!</li>
+        <li>Battery and LED positions are fixed. Plan your path carefully.</li>
+      </ul>
+    </div>
+  </main>
 
-  function getSVG(type, isPowered) {
-    if (type === 'B') {
-      return `<svg viewBox="0 0 100 100">
-        <line x1="50" y1="50" x2="100" y2="50" class="wire"/>
-        <rect x="20" y="25" width="45" height="50" rx="6" fill="#1f6feb" stroke="#58a6ff" stroke-width="4"/>
-        <rect x="65" y="38" width="8" height="24" rx="2" fill="#58a6ff"/>
-        <text x="42" y="56" fill="#fff" font-size="18" font-weight="bold" text-anchor="middle">5V</text>
-      </svg>`;
-    }
-    if (type === 'L') {
-      const ledColor = isPowered ? '#ffeb3b' : '#30363d';
-      const glow = isPowered ? 'filter: drop-shadow(0 0 12px #ffeb3b);' : '';
-      return `<svg viewBox="0 0 100 100">
-        <line x1="0" y1="50" x2="50" y2="50" class="wire"/>
-        <circle cx="55" cy="50" r="22" fill="${ledColor}" stroke="#8b949e" stroke-width="4" style="${glow}"/>
-        <text x="55" y="55" fill="${isPowered ? '#000' : '#8b949e'}" font-size="12" font-weight="bold" text-anchor="middle">LED</text>
-      </svg>`;
-    }
-    if (type === 'I') {
-      return `<svg viewBox="0 0 100 100"><line x1="0" y1="50" x2="100" y2="50" class="wire"/></svg>`;
-    }
-    if (type === 'L_TURN') {
-      return `<svg viewBox="0 0 100 100"><path d="M 50 0 L 50 50 L 100 50" class="wire"/></svg>`;
-    }
-    if (type === 'T') {
-      return `<svg viewBox="0 0 100 100"><path d="M 0 50 L 100 50 M 50 50 L 50 100" class="wire"/></svg>`;
-    }
-  }
+  <script src="../js/footer.js"></script>
+  <script>
+    // ========== LEVEL DATA (10 levels) ==========
+    // Grid is always 4×4. Types: B (Battery), L (LED), I (Straight), L_TURN (Corner), T (T-junction)
+    // 'fixed: true' means the tile cannot be rotated.
+    const levels = [
+      // Level 1 — Easy intro
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 },
+        { type: 'L_TURN', rot: 0 },          { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 },
+        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 180 },
+        { type: 'L_TURN', rot: 270 },        { type: 'I', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 2
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 },
+        { type: 'I', rot: 0 },               { type: 'T', rot: 180 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 270 },
+        { type: 'L_TURN', rot: 180 },        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
+        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 270 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 3
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 0 }, { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 },
+        { type: 'L_TURN', rot: 90 },         { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 90 }, { type: 'I', rot: 0 },
+        { type: 'I', rot: 0 },               { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 0 }, { type: 'L_TURN', rot: 180 },
+        { type: 'L_TURN', rot: 270 },        { type: 'I', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 4
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 90 },
+        { type: 'T', rot: 180 },             { type: 'I', rot: 0 }, { type: 'T', rot: 270 }, { type: 'I', rot: 90 },
+        { type: 'L_TURN', rot: 270 },        { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 0 },
+        { type: 'I', rot: 90 },              { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 5
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 0 },
+        { type: 'L_TURN', rot: 180 },        { type: 'T', rot: 90 }, { type: 'T', rot: 180 }, { type: 'L_TURN', rot: 270 },
+        { type: 'I', rot: 0 },               { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 90 }, { type: 'T', rot: 0 },
+        { type: 'L_TURN', rot: 0 },          { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 6 — harder
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'T', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 270 },
+        { type: 'L_TURN', rot: 0 },          { type: 'I', rot: 90 }, { type: 'T', rot: 180 }, { type: 'I', rot: 90 },
+        { type: 'T', rot: 270 },             { type: 'L_TURN', rot: 180 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
+        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 0 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 7
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 90 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 180 },
+        { type: 'I', rot: 0 },               { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'T', rot: 90 },
+        { type: 'L_TURN', rot: 180 },        { type: 'T', rot: 180 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 0 },
+        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 8
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 90 }, { type: 'T', rot: 270 },
+        { type: 'T', rot: 90 },              { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 },
+        { type: 'L_TURN', rot: 0 },          { type: 'I', rot: 0 }, { type: 'T', rot: 180 }, { type: 'I', rot: 90 },
+        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 270 }, { type: 'L_TURN', rot: 180 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 9
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'T', rot: 180 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 },
+        { type: 'L_TURN', rot: 90 },         { type: 'I', rot: 0 }, { type: 'T', rot: 90 }, { type: 'T', rot: 0 },
+        { type: 'I', rot: 0 },               { type: 'L_TURN', rot: 180 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 },
+        { type: 'L_TURN', rot: 270 },        { type: 'T', rot: 270 }, { type: 'I', rot: 0 }, { type: 'L', rot: 0, fixed: true }
+      ],
+      // Level 10 — challenge
+      [
+        { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 },
+        { type: 'T', rot: 180 },             { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 },
+        { type: 'I', rot: 0 },               { type: 'T', rot: 0 }, { type: 'T', rot: 270 }, { type: 'L_TURN', rot: 90 },
+        { type: 'L_TURN', rot: 270 },        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'L', rot: 0, fixed: true }
+      ]
+    ];
 
-  function renderGrid() {
-    const gridEl = document.getElementById('grid');
-    gridEl.innerHTML = '';
+    // Base connections at 0°: [Top, Right, Bottom, Left]
+    const baseConnections = {
+      'B': [0, 1, 0, 0],      // Battery outputs Right
+      'L': [0, 0, 0, 1],      // LED inputs Left
+      'I': [0, 1, 0, 1],      // Horizontal wire
+      'L_TURN': [1, 1, 0, 0], // Top-Right corner
+      'T': [0, 1, 1, 1]       // Right-Bottom-Left T
+    };
 
-    board.forEach((tile, index) => {
-      const tileEl = document.createElement('div');
-      tileEl.className = 'tile' + (tile.powered ? ' powered' : '');
-      tileEl.innerHTML = getSVG(tile.type, tile.powered);
-      
-      const svg = tileEl.querySelector('svg');
-      if (!tile.fixed) {
-        svg.style.transform = `rotate(${tile.rot}deg)`;
-        tileEl.onclick = () => rotateTile(index);
+    let currentLevel = 0;
+    let moves = 0;
+    let board = [];
+    let isWon = false;
+    const STORAGE_KEY = 'circuitConnectBest';
+
+    function loadBest() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        return {};
       }
-      gridEl.appendChild(tileEl);
-    });
-  }
+    }
 
-  function rotateTile(index) {
-    if (isWon || board[index].fixed) return;
-    board[index].rot = (board[index].rot + 90) % 360;
-    moves++;
-    document.getElementById('moves-display').innerText = moves;
-    checkPower();
-    renderGrid();
-  }
+    function saveBest(level, movesCount) {
+      const best = loadBest();
+      if (!best[level] || movesCount < best[level]) {
+        best[level] = movesCount;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(best));
+      }
+    }
 
-  function checkPower() {
-    board.forEach(t => t.powered = false);
-    let queue = [0]; // Start at Battery (index 0)
-    board[0].powered = true;
+    function getBestForLevel(level) {
+      const best = loadBest();
+      return best[level] ?? null;
+    }
 
-    while (queue.length > 0) {
-      let currIdx = queue.shift();
-      let currTile = board[currIdx];
-      let currConn = getConnections(currTile.type, currTile.rot);
+    function initProgressDots() {
+      const container = document.getElementById('level-progress');
+      container.innerHTML = '';
+      for (let i = 0; i < levels.length; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'level-dot';
+        if (i < currentLevel) dot.classList.add('done');
+        if (i === currentLevel) dot.classList.add('current');
+        container.appendChild(dot);
+      }
+    }
 
-      let row = Math.floor(currIdx / 4);
-      let col = currIdx % 4;
+    function initGame() {
+      moves = 0;
+      isWon = false;
+      document.getElementById('moves-display').innerText = moves;
+      document.getElementById('level-display').innerText = currentLevel + 1;
+      document.getElementById('total-levels').innerText = levels.length;
+      document.getElementById('win-message').style.display = 'none';
 
-      // Neighbors: Top (0), Right (1), Bottom (2), Left (3)
-      const neighbors = [
-        { r: row - 1, c: col, dir: 0, opp: 2 },
-        { r: row, c: col + 1, dir: 1, opp: 3 },
-        { r: row + 1, c: col, dir: 2, opp: 0 },
-        { r: row, c: col - 1, dir: 3, opp: 1 }
-      ];
+      const best = getBestForLevel(currentLevel);
+      document.getElementById('best-display').innerText = best !== null ? best : '—';
 
-      neighbors.forEach(n => {
-        if (n.r >= 0 && n.r < 4 && n.c >= 0 && n.c < 4) {
-          let nIdx = n.r * 4 + n.c;
-          let nTile = board[nIdx];
-          if (!nTile.powered) {
-            let nConn = getConnections(nTile.type, nTile.rot);
-            if (currConn[n.dir] === 1 && nConn[n.opp] === 1) {
-              nTile.powered = true;
-              queue.push(nIdx);
-            }
-          }
+      const btn = document.getElementById('action-btn');
+      btn.innerText = 'Next Level ➔';
+      btn.className = 'btn-game';
+      btn.style.display = 'none';
+
+      board = JSON.parse(JSON.stringify(levels[currentLevel]));
+      initProgressDots();
+      renderGrid();
+      checkPower();
+    }
+
+    function getConnections(type, rot) {
+      let conn = [...baseConnections[type]];
+      let steps = (rot / 90) % 4;
+      for (let i = 0; i < steps; i++) {
+        conn.unshift(conn.pop());
+      }
+      return conn;
+    }
+
+    function getSVG(type, isPowered) {
+      if (type === 'B') {
+        return `<svg viewBox="0 0 100 100">
+          <line x1="50" y1="50" x2="100" y2="50" class="wire"/>
+          <rect x="18" y="24" width="48" height="52" rx="7" fill="#4f46e5" stroke="#818cf8" stroke-width="3.5"/>
+          <rect x="66" y="37" width="9" height="26" rx="2" fill="#a5b4fc"/>
+          <text x="42" y="56" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle">5V</text>
+        </svg>`;
+      }
+      if (type === 'L') {
+        const ledColor = isPowered ? '#fbbf24' : '#334155';
+        const glow = isPowered ? 'filter: drop-shadow(0 0 14px #fbbf24);' : '';
+        return `<svg viewBox="0 0 100 100">
+          <line x1="0" y1="50" x2="50" y2="50" class="wire"/>
+          <circle cx="56" cy="50" r="23" fill="${ledColor}" stroke="#94a3b8" stroke-width="3.5" style="${glow}"/>
+          <text x="56" y="55" fill="${isPowered ? '#1e293b' : '#94a3b8'}" font-size="11" font-weight="bold" text-anchor="middle">LED</text>
+        </svg>`;
+      }
+      if (type === 'I') {
+        return `<svg viewBox="0 0 100 100"><line x1="0" y1="50" x2="100" y2="50" class="wire"/></svg>`;
+      }
+      if (type === 'L_TURN') {
+        return `<svg viewBox="0 0 100 100"><path d="M 50 0 L 50 50 L 100 50" class="wire"/></svg>`;
+      }
+      if (type === 'T') {
+        return `<svg viewBox="0 0 100 100"><path d="M 0 50 L 100 50 M 50 50 L 50 100" class="wire"/></svg>`;
+      }
+      return '';
+    }
+
+    function renderGrid() {
+      const gridEl = document.getElementById('grid');
+      gridEl.innerHTML = '';
+
+      board.forEach((tile, index) => {
+        const tileEl = document.createElement('div');
+        tileEl.className = 'tile' + (tile.powered ? ' powered' : '') + (tile.fixed ? ' fixed' : '');
+        tileEl.innerHTML = getSVG(tile.type, tile.powered);
+
+        const svg = tileEl.querySelector('svg');
+        if (svg) {
+          svg.style.transform = `rotate(${tile.rot}deg)`;
         }
+        if (!tile.fixed) {
+          tileEl.onclick = () => rotateTile(index);
+        }
+        gridEl.appendChild(tileEl);
       });
     }
 
-    // Check if LED (index 15) is powered
-    if (board[15].powered) {
-      isWon = true;
-      document.getElementById('win-message').style.display = 'block';
-      const btn = document.getElementById('action-btn');
-      btn.innerText = currentLevel < levels.length - 1 ? 'Next Level ➔' : 'Play Again ↻';
-      btn.style.background = '#1f6feb';
+    function rotateTile(index) {
+      if (isWon || board[index].fixed) return;
+      board[index].rot = (board[index].rot + 90) % 360;
+      moves++;
+      document.getElementById('moves-display').innerText = moves;
+      checkPower();
+      renderGrid();
     }
-  }
 
-  function nextOrReset() {
-    if (isWon) {
-      currentLevel = (currentLevel + 1) % levels.length;
+    function checkPower() {
+      board.forEach(t => t.powered = false);
+      let queue = [0];
+      board[0].powered = true;
+
+      while (queue.length > 0) {
+        let currIdx = queue.shift();
+        let currTile = board[currIdx];
+        let currConn = getConnections(currTile.type, currTile.rot);
+
+        let row = Math.floor(currIdx / 4);
+        let col = currIdx % 4;
+
+        const neighbors = [
+          { r: row - 1, c: col, dir: 0, opp: 2 },
+          { r: row, c: col + 1, dir: 1, opp: 3 },
+          { r: row + 1, c: col, dir: 2, opp: 0 },
+          { r: row, c: col - 1, dir: 3, opp: 1 }
+        ];
+
+        neighbors.forEach(n => {
+          if (n.r >= 0 && n.r < 4 && n.c >= 0 && n.c < 4) {
+            let nIdx = n.r * 4 + n.c;
+            let nTile = board[nIdx];
+            if (!nTile.powered) {
+              let nConn = getConnections(nTile.type, nTile.rot);
+              if (currConn[n.dir] === 1 && nConn[n.opp] === 1) {
+                nTile.powered = true;
+                queue.push(nIdx);
+              }
+            }
+          }
+        });
+      }
+
+      if (board[15].powered) {
+        isWon = true;
+        document.getElementById('win-message').style.display = 'block';
+        saveBest(currentLevel, moves);
+        const best = getBestForLevel(currentLevel);
+        document.getElementById('best-display').innerText = best !== null ? best : moves;
+
+        const btn = document.getElementById('action-btn');
+        btn.style.display = 'inline-block';
+        if (currentLevel < levels.length - 1) {
+          btn.innerText = 'Next Level ➔';
+          btn.className = 'btn-game success';
+        } else {
+          btn.innerText = 'Play Again ↻';
+          btn.className = 'btn-game';
+        }
+      }
     }
-    initGame();
-  }
 
-  initGame();
-</script>
+    function resetLevel() {
+      initGame();
+    }
 
+    function nextOrReset() {
+      if (isWon) {
+        if (currentLevel < levels.length - 1) {
+          currentLevel++;
+        } else {
+          currentLevel = 0;
+        }
+      }
+      initGame();
+    }
+
+    // Mobile menu support (same as other pages)
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.querySelector('.menu-btn');
+      const nav = document.querySelector('.nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', () => {
+          nav.classList.toggle('open');
+        });
+      }
+      initGame();
+    });
+  </script>
 </body>
 </html>

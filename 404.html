@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="description" content="Page not found — Kinara Chamara">
+  <title>404 — Page Not Found | Kinara Chamara</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+
+  <style>
+    .error-page {
+      min-height: calc(100vh - 180px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px 60px;
+    }
+
+    .error-code {
+      font-size: clamp(6rem, 22vw, 11rem);
+      font-weight: 800;
+      line-height: 0.9;
+      margin: 0 0 8px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -4px;
+      text-shadow: none;
+      position: relative;
+    }
+
+    .error-code::after {
+      content: "404";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: blur(28px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .error-title {
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .error-message {
+      max-width: 420px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0 0 32px;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .error-actions .btn {
+      min-width: 150px;
+    }
+
+    .error-hint {
+      margin-top: 36px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .error-hint a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .error-hint a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">K</div>
+        <span>Kinara Chamara</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="contact.html">Contact</a>
+        <a href="tools.html">Tools</a>
+      </nav>
+      <div class="header-right">
+        <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Dark mode">🌙</button>
+        <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="error-page">
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1 class="error-title">Page Not Found</h1>
+      <p class="error-message">
+        Oops! The page you’re looking for doesn’t exist, was moved, or the link is broken.
+        Let’s get you back on track.
+      </p>
+
+      <div class="error-actions">
+        <a href="index.html" class="btn btn-primary">Go Home</a>
+        <a href="contact.html" class="btn btn-secondary">Contact Admin</a>
+      </div>
+
+      <p class="error-hint">
+        Need help? Reach out via the <a href="contact.html">Contact</a> page.
+      </p>
+    </div>
+  </main>
+
+  <script src="js/footer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.querySelector('.menu-btn');
+      const nav = document.querySelector('.nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+      }
+    });
+  </script>
+</body>
+</html>
