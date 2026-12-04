@@ -1,1 +1,514 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ET • ICT • SFT Classes 2027 — Kinara LMS</title>
+<meta name="description" content="Free ET, ICT, SFT class recordings and resources for 2027 A/L students — Kinara LMS">
+<meta name="theme-color" content="#4f46e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #4f46e5;
+  --border: #e2e8f0;
+  --success: #16a34a;
+}
+[data-theme="dark"] {
+  --bg: #070b14;
+  --card: #0f172a;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #818cf8;
+  --border: #1e293b;
+  --success: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+header {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  padding: 16px 20px;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.logo { color: white; text-decoration: none; font-weight: 700; font-size: 13px; opacity: 0.9; }
+h1 { font-size: 1.25rem; margin-top: 4px; }
+.sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+.header-actions { display: flex; gap: 10px; align-items: center; }
+.home-link {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.theme-btn {
+  border: none;
+  background: rgba(255,255,255,0.1);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.theme-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+main { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; }
+.page { display: none; }
+.page.active { display: block; }
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.subject-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.subject-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+.subject-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.subject-card p { color: var(--muted); font-size: 13px; }
+.page-header { margin-bottom: 18px; }
+.page-title h2 { font-size: 1.35rem; }
+.page-title p { color: var(--muted); font-size: 14px; }
+.recording-list { display: flex; flex-direction: column; gap: 12px; }
+.free-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.free-card:hover { border-color: var(--accent); }
+.free-card-num {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+[data-theme="dark"] .free-card-num { background: #14532d; color: #86efac; }
+.free-card-body { flex: 1; min-width: 0; }
+.free-card-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.free-card-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.free-card-meta span {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+}
+.free-card-meta span.play { background: #dcfce7; color: #166534; }
+[data-theme="dark"] .free-card-meta span.play { background: #14532d; }
+footer, .site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11.5px;
+  padding: 10px 16px 36px;
+  font-weight: 500;
+}
+.empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+.back-btn {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+.resource-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.resource-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+.resource-link:hover { border-color: var(--accent); }
+.resource-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-size: 16px;
+}
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--success);
+  border-radius: 999px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <a href="index.html" class="logo">KINARA LMS • KINARACHAMARA LMS</a>
+      <h1>ET • ICT • SFT Classes 2027</h1>
+      <p class="sub">Kinara LMS • Recordings • Papers • Resources</p>
+    </div>
+    <div class="header-actions">
+      <a href="index.html" class="home-link">← Portfolio</a>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="homePage" class="page active">
+    <div class="subject-grid" id="subjectGrid"></div>
+  </section>
+
+  <section id="subjectPage" class="page">
+    <div class="page-header">
+      <div class="page-title">
+        <h2 id="subjectTitle">Subject</h2>
+        <p id="subjectDescription">Recordings & Resources</p>
+      </div>
+    </div>
+    <div class="recording-list" id="recordingList"></div>
+  </section>
+
+  <section id="itemPage" class="page">
+    <div class="page-header">
+      <div class="page-title">
+        <h2 id="itemPageTitle">Item</h2>
+        <p id="itemPageDesc">Details</p>
+      </div>
+    </div>
+    <div id="singleItemContent"></div>
+  </section>
+</main>
+
+<footer class="site-footer">© 2026 Kinara Chamara · Kinara LMS / Kinarachamara LMS • 2027 A/L Students • Progress automatically saved</footer>
+
+<script src="data.js"></script>
+<script>
+const STORAGE_KEY = "al2027_progress";
+const THEME_KEY = "al2027_theme";
+let currentSubjectId = null;
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveProgress(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function resourceClass(type) {
+  if (type === "video") return "video";
+  if (type === "pdf") return "pdf";
+  if (type === "drive") return "drive";
+  if (type === "pending") return "pending";
+  return "other";
+}
+function resourceIcon(type) {
+  if (type === "video") return "▶";
+  if (type === "pdf") return "📄";
+  if (type === "drive") return "📁";
+  if (type === "pending") return "⏳";
+  return "🔗";
+}
+function resourceSubText(type) {
+  if (type === "video") return "Watch recording";
+  if (type === "pdf") return "Open PDF / notes";
+  if (type === "drive") return "Open Drive folder";
+  if (type === "pending") return "Coming soon";
+  return "Open link";
+}
+function goHome() {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("homePage").classList.add("active");
+  history.replaceState(null, "", location.pathname);
+  currentSubjectId = null;
+  renderHome();
+}
+function openSubject(index, fromHash) {
+  if (typeof classData === "undefined") return;
+  const subject = classData[index];
+  if (!subject) return;
+  currentSubjectId = subject.id;
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("subjectPage").classList.add("active");
+  document.getElementById("subjectTitle").textContent = subject.title || subject.name || "Subject";
+  document.getElementById("subjectDescription").textContent = subject.description || "Recordings & Resources";
+  renderSubjectItems(subject);
+  if (!fromHash) history.replaceState(null, "", "#" + subject.id);
+}
+function openSingleItem(subjectId, itemId, fromHash) {
+  if (typeof classData === "undefined") return;
+  const subject = classData.find(s => s.id === subjectId);
+  if (!subject) { goHome(); return; }
+  const item = (subject.items || subject.recordings || []).find(i => String(i.id) === String(itemId));
+  if (!item) { openSubject(classData.findIndex(s => s.id === subjectId), true); return; }
+  currentSubjectId = subjectId;
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("itemPage").classList.add("active");
+  document.getElementById("itemPageTitle").textContent = item.title || "Item";
+  document.getElementById("itemPageDesc").textContent = item.description || subject.title || "";
+  renderSingleItem(subject, item);
+  if (!fromHash) history.replaceState(null, "", "#" + subjectId + "/" + itemId);
+}
+function renderHome() {
+  const grid = document.getElementById("subjectGrid");
+  if (!grid || typeof classData === "undefined") return;
+  const progress = loadProgress();
+  grid.innerHTML = classData.map((s, i) => {
+    const items = s.items || s.recordings || [];
+    const done = items.filter(it => progress[s.id + "_" + it.id]).length;
+    const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+    return `<div class="subject-card" onclick="openSubject(${i})">
+      <h3>${s.title || s.name || "Subject"}</h3>
+      <p>${s.description || items.length + " items"}</p>
+      <div class="progress-bar"><span style="width:${pct}%"></span></div>
+      <p style="margin-top:6px;font-size:12px;color:var(--muted)">${done}/${items.length} completed</p>
+    </div>`;
+  }).join("");
+}
+function renderSubjectItems(subject) {
+  const list = document.getElementById("recordingList");
+  if (!list) return;
+  const items = subject.items || subject.recordings || [];
+  const progress = loadProgress();
+  list.innerHTML = `<button class="back-btn" type="button" onclick="goHome()">← Back to subjects</button>` +
+    items.map((item, idx) => {
+      const key = subject.id + "_" + item.id;
+      const done = !!progress[key];
+      return `<div class="free-card" onclick="openSingleItem('${subject.id}', '${item.id}')">
+        <div class="free-card-num">${idx + 1}</div>
+        <div class="free-card-body">
+          <div class="free-card-title">${item.title || "Item " + (idx + 1)}</div>
+          <div class="free-card-meta">
+            <span>${item.type || "resource"}</span>
+            ${done ? '<span class="play">Done</span>' : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+}
+function renderSingleItem(subject, item) {
+  const box = document.getElementById("singleItemContent");
+  if (!box) return;
+  const progress = loadProgress();
+  const key = subject.id + "_" + item.id;
+  const resources = item.resources || (item.url ? [{ type: item.type || "video", url: item.url, label: item.title }] : []);
+  box.innerHTML = `
+    <button class="back-btn" type="button" onclick="openSubject(${classData.findIndex(s => s.id === subject.id)}, true)">← Back</button>
+    <p style="color:var(--muted);margin-bottom:12px;">${item.description || ""}</p>
+    <div class="resource-list">
+      ${resources.map(r => `
+        <a class="resource-link" href="${r.url || '#'}" target="_blank" rel="noopener" onclick="markDone('${key}')">
+          <div class="resource-icon">${resourceIcon(r.type)}</div>
+          <div>
+            <div style="font-weight:600">${r.label || resourceSubText(r.type)}</div>
+            <div style="font-size:12px;color:var(--muted)">${resourceSubText(r.type)}</div>
+          </div>
+        </a>`).join("") || '<p class="empty">No resources yet</p>'}
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted)">Progress: ${progress[key] ? 'Completed ✓' : 'Not marked yet'}</p>
+  `;
+}
+function markDone(key) {
+  const progress = loadProgress();
+  progress[key] = true;
+  saveProgress(progress);
+  const home = document.getElementById("homePage");
+  if (home && home.classList.contains("active")) renderHome();
+}
+function handleHash() {
+  const hash = window.location.hash.slice(1);
+  if (!hash || typeof classData === "undefined") { goHome(); return; }
+  const [subjectId, itemId] = hash.split("/");
+  const index = classData.findIndex(s => s.id === subjectId);
+  if (index === -1) { goHome(); return; }
+  if (itemId) openSingleItem(subjectId, itemId, true);
+  else openSubject(index, true);
+}
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next === "dark" ? "dark" : "");
+  localStorage.setItem(THEME_KEY, next);
+  const btn = document.querySelector(".theme-btn");
+  if (btn) btn.textContent = next === "dark" ? "☀️" : "🌙";
+}
+function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY) || "dark";
+  if (saved === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    const btn = document.querySelector(".theme-btn");
+    if (btn) btn.textContent = "☀️";
+  } else {
+    document.documentElement.setAttribute("data-theme", "");
+    const btn = document.querySelector(".theme-btn");
+    if (btn) btn.textContent = "🌙";
+  }
+}
+
+function initSnow() {
+  if (document.getElementById("snow-canvas")) return;
+  const canvas = document.createElement("canvas");
+  canvas.id = "snow-canvas";
+  Object.assign(canvas.style, {
+    position: "fixed",
+    top: "0",
+    left: "0",
+    width: "100%",
+    height: "100%",
+    pointerEvents: "none",
+    zIndex: "9999",
+  });
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  let snowflakes = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  function createSnowflake() {
+    const size = Math.random();
+    return {
+      x: Math.random() * width,
+      y: Math.random() * -height,
+      radius: size * 3.2 + 1.2,
+      speed: size * 1.4 + 0.5,
+      wind: (Math.random() - 0.5) * 0.8,
+      opacity: Math.random() * 0.45 + 0.45,
+      swing: Math.random() * Math.PI * 2,
+      swingSpeed: Math.random() * 0.025 + 0.008,
+      wobble: Math.random() * 0.4 + 0.6,
+    };
+  }
+
+  function buildSnow() {
+    const baseDensity = (width * height) / 8500;
+    const randomFactor = 0.75 + Math.random() * 0.5;
+    const count = Math.min(Math.floor(baseDensity * randomFactor), 140);
+    snowflakes = Array.from({ length: count }, createSnowflake);
+  }
+
+  function drawSnowflake(flake) {
+    ctx.beginPath();
+    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+    ctx.shadowBlur = flake.radius * 1.8;
+    ctx.shadowColor = "rgba(255, 255, 255, 0.7)";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  function updateSnowflake(flake) {
+    flake.swing += flake.swingSpeed;
+    flake.x += Math.sin(flake.swing) * flake.wobble + flake.wind;
+    flake.y += flake.speed;
+    if (flake.y > height + 12) {
+      flake.y = -12 - Math.random() * 40;
+      flake.x = Math.random() * width;
+      flake.wind = (Math.random() - 0.5) * 0.8;
+      flake.opacity = Math.random() * 0.45 + 0.45;
+    }
+    if (flake.x > width + 15) flake.x = -15;
+    if (flake.x < -15) flake.x = width + 15;
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    for (const flake of snowflakes) {
+      updateSnowflake(flake);
+      drawSnowflake(flake);
+    }
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  buildSnow();
+  animate();
+
+  let resizeTimeout;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      resize();
+      buildSnow();
+    }, 150);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  initSnow();
+  if (typeof classData === "undefined") {
+    const grid = document.getElementById("subjectGrid");
+    if (grid) grid.innerHTML = `<div class="empty">data.js not loaded. Please add your data.js file next to free-class.html.</div>`;
+    return;
+  }
+  renderHome();
+  handleHash();
+});
+window.addEventListener("hashchange", handleHash);
+</script>
+</body>
+</html>
