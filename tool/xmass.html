@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuit Connect - Mini Game</title>
+<style>
+  #circuit-game-wrapper {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0d1117;
+    color: #c9d1d9;
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    user-select: none;
+  }
+
+  #circuit-game-wrapper h2 {
+    margin: 0 0 8px 0;
+    color: #58a6ff;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+  }
+
+  #circuit-game-wrapper p.subtitle {
+    margin: 0 0 15px 0;
+    font-size: 0.85rem;
+    color: #8b949e;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #161b22;
+    padding: 8px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #21262d;
+    font-size: 0.9rem;
+  }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: #161b22;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #30363d;
+    margin: 0 auto 15px auto;
+    max-width: 300px;
+  }
+
+  .tile {
+    aspect-ratio: 1 / 1;
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease, background-color 0.2s;
+  }
+
+  .tile:hover {
+    border-color: #58a6ff;
+  }
+
+  .tile svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .wire {
+    stroke: #484f58;
+    stroke-width: 12;
+    stroke-linecap: round;
+    fill: none;
+    transition: stroke 0.3s ease;
+  }
+
+  .powered .wire {
+    stroke: #00f2fe;
+    filter: drop-shadow(0 0 5px #00f2fe);
+  }
+
+  .btn-reset {
+    background: #238636;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-reset:hover {
+    background: #2ea043;
+  }
+
+  #win-message {
+    display: none;
+    margin-top: 12px;
+    padding: 10px;
+    background: rgba(46, 160, 67, 0.15);
+    border: 1px solid #2ea043;
+    color: #3fb950;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<div id="circuit-game-wrapper">
+  <h2>⚡ Circuit Connect</h2>
+  <p class="subtitle">වයර් කෑලි ක්ලික් කර කරකවා Battery එකේ සිට LED එකට කරන්ට් එක දෙන්න.</p>
+  
+  <div class="status-bar">
+    <span>Level: <strong id="level-display">1</strong></span>
+    <span>Moves: <strong id="moves-display">0</strong></span>
+  </div>
+
+  <div class="grid-container" id="grid"></div>
+
+  <button class="btn-reset" id="action-btn" onclick="nextOrReset()">Reset Circuit</button>
+  <div id="win-message">💡 Circuit Complete! LED Powered!</div>
+</div>
+
+<script>
+  const levels = [
+    // Level 1: 4x4 Grid
+    // Types: 'B' (Battery), 'L' (LED), 'I' (Straight), 'L_TURN' (Corner), 'T' (T-junction)
+    [
+      { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 },
+      { type: 'L_TURN', rot: 0 },          { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 },
+      { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 180 },
+      { type: 'L_TURN', rot: 270 },        { type: 'I', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L', rot: 0, fixed: true }
+    ],
+    // Level 2: 4x4 Grid
+    [
+      { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 },
+      { type: 'I', rot: 0 },               { type: 'T', rot: 180 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 270 },
+      { type: 'L_TURN', rot: 180 },        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
+      { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 270 }, { type: 'L', rot: 0, fixed: true }
+    ]
+  ];
+
+  // Base connections at 0 degrees: [Top, Right, Bottom, Left]
+  const baseConnections = {
+    'B': [0, 1, 0, 0],      // Battery outputs Right
+    'L': [0, 0, 0, 1],      // LED inputs Left
+    'I': [0, 1, 0, 1],      // Horizontal wire
+    'L_TURN': [1, 1, 0, 0], // Top-Right corner
+    'T': [0, 1, 1, 1]       // Right-Bottom-Left T
+  };
+
+  let currentLevel = 0;
+  let moves = 0;
+  let board = [];
+  let isWon = false;
+
+  function initGame() {
+    moves = 0;
+    isWon = false;
+    document.getElementById('moves-display').innerText = moves;
+    document.getElementById('level-display').innerText = currentLevel + 1;
+    document.getElementById('win-message').style.display = 'none';
+    const btn = document.getElementById('action-btn');
+    btn.innerText = 'Reset Circuit';
+    btn.style.background = '#238636';
+
+    // Deep copy level data
+    board = JSON.parse(JSON.stringify(levels[currentLevel]));
+    renderGrid();
+    checkPower();
+  }
+
+  function getConnections(type, rot) {
+    let conn = [...baseConnections[type]];
+    let steps = (rot / 90) % 4;
+    for (let i = 0; i < steps; i++) {
+      conn.unshift(conn.pop()); // Rotate clockwise
+    }
+    return conn;
+  }
+
+  function getSVG(type, isPowered) {
+    if (type === 'B') {
+      return `<svg viewBox="0 0 100 100">
+        <line x1="50" y1="50" x2="100" y2="50" class="wire"/>
+        <rect x="20" y="25" width="45" height="50" rx="6" fill="#1f6feb" stroke="#58a6ff" stroke-width="4"/>
+        <rect x="65" y="38" width="8" height="24" rx="2" fill="#58a6ff"/>
+        <text x="42" y="56" fill="#fff" font-size="18" font-weight="bold" text-anchor="middle">5V</text>
+      </svg>`;
+    }
+    if (type === 'L') {
+      const ledColor = isPowered ? '#ffeb3b' : '#30363d';
+      const glow = isPowered ? 'filter: drop-shadow(0 0 12px #ffeb3b);' : '';
+      return `<svg viewBox="0 0 100 100">
+        <line x1="0" y1="50" x2="50" y2="50" class="wire"/>
+        <circle cx="55" cy="50" r="22" fill="${ledColor}" stroke="#8b949e" stroke-width="4" style="${glow}"/>
+        <text x="55" y="55" fill="${isPowered ? '#000' : '#8b949e'}" font-size="12" font-weight="bold" text-anchor="middle">LED</text>
+      </svg>`;
+    }
+    if (type === 'I') {
+      return `<svg viewBox="0 0 100 100"><line x1="0" y1="50" x2="100" y2="50" class="wire"/></svg>`;
+    }
+    if (type === 'L_TURN') {
+      return `<svg viewBox="0 0 100 100"><path d="M 50 0 L 50 50 L 100 50" class="wire"/></svg>`;
+    }
+    if (type === 'T') {
+      return `<svg viewBox="0 0 100 100"><path d="M 0 50 L 100 50 M 50 50 L 50 100" class="wire"/></svg>`;
+    }
+  }
+
+  function renderGrid() {
+    const gridEl = document.getElementById('grid');
+    gridEl.innerHTML = '';
+
+    board.forEach((tile, index) => {
+      const tileEl = document.createElement('div');
+      tileEl.className = 'tile' + (tile.powered ? ' powered' : '');
+      tileEl.innerHTML = getSVG(tile.type, tile.powered);
+      
+      const svg = tileEl.querySelector('svg');
+      if (!tile.fixed) {
+        svg.style.transform = `rotate(${tile.rot}deg)`;
+        tileEl.onclick = () => rotateTile(index);
+      }
+      gridEl.appendChild(tileEl);
+    });
+  }
+
+  function rotateTile(index) {
+    if (isWon || board[index].fixed) return;
+    board[index].rot = (board[index].rot + 90) % 360;
+    moves++;
+    document.getElementById('moves-display').innerText = moves;
+    checkPower();
+    renderGrid();
+  }
+
+  function checkPower() {
+    board.forEach(t => t.powered = false);
+    let queue = [0]; // Start at Battery (index 0)
+    board[0].powered = true;
+
+    while (queue.length > 0) {
+      let currIdx = queue.shift();
+      let currTile = board[currIdx];
+      let currConn = getConnections(currTile.type, currTile.rot);
+
+      let row = Math.floor(currIdx / 4);
+      let col = currIdx % 4;
+
+      // Neighbors: Top (0), Right (1), Bottom (2), Left (3)
+      const neighbors = [
+        { r: row - 1, c: col, dir: 0, opp: 2 },
+        { r: row, c: col + 1, dir: 1, opp: 3 },
+        { r: row + 1, c: col, dir: 2, opp: 0 },
+        { r: row, c: col - 1, dir: 3, opp: 1 }
+      ];
+
+      neighbors.forEach(n => {
+        if (n.r >= 0 && n.r < 4 && n.c >= 0 && n.c < 4) {
+          let nIdx = n.r * 4 + n.c;
+          let nTile = board[nIdx];
+          if (!nTile.powered) {
+            let nConn = getConnections(nTile.type, nTile.rot);
+            if (currConn[n.dir] === 1 && nConn[n.opp] === 1) {
+              nTile.powered = true;
+              queue.push(nIdx);
+            }
+          }
+        }
+      });
+    }
+
+    // Check if LED (index 15) is powered
+    if (board[15].powered) {
+      isWon = true;
+      document.getElementById('win-message').style.display = 'block';
+      const btn = document.getElementById('action-btn');
+      btn.innerText = currentLevel < levels.length - 1 ? 'Next Level ➔' : 'Play Again ↻';
+      btn.style.background = '#1f6feb';
+    }
+  }
+
+  function nextOrReset() {
+    if (isWon) {
+      currentLevel = (currentLevel + 1) % levels.length;
+    }
+    initGame();
+  }
+
+  initGame();
+</script>
+
+</body>
+</html>
