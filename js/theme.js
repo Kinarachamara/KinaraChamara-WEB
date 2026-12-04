@@ -22,7 +22,7 @@ function toggleTheme() {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY) || "light";
+  const saved = localStorage.getItem(THEME_KEY) || "dark";
   applyTheme(saved === "dark" ? "dark" : "light");
 }
 
