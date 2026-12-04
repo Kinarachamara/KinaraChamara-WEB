@@ -246,6 +246,7 @@
   <div class="filter-buttons">
     <button class="filter-btn active" data-filter="all">All Tools</button>
     <button class="filter-btn" data-filter="developer">Developer</button>
+    <button class="filter-btn" data-filter="games">Games</button>
     <button class="filter-btn" data-filter="ai">AI & Learning</button>
     <button class="filter-btn" data-filter="classes">Free Classes</button>
     <button class="filter-btn" data-filter="design">Design</button>
@@ -303,6 +304,35 @@
     </div>
   </section>
 
+  <!-- Games -->
+  <section class="section tools-category" data-category="games">
+
+    <div class="tools-grid">
+
+      <!-- CIRCUIT CONNECT -->
+      <a href="tool/xmass.html"
+        class="tool-card"
+        data-name="circuit connect christmas puzzle game levels wires battery led"
+        style="text-decoration:none;color:inherit;">
+
+        <div class="tool-icon">⚡</div>
+
+        <div class="tool-body">
+          <h3>Circuit Connect</h3>
+          <p>Christmas special puzzle game — rotate wires and power the LED across 10 levels of increasing difficulty.</p>
+
+          <div class="tool-meta">
+            <span>Puzzle</span>
+            <span>10 Levels</span>
+            <span class="tool-status">Play Now →</span>
+          </div>
+        </div>
+
+      </a>
+
+    </div>
+  </section>
+
   <!-- AI & Learning -->
   <section class="section tools-category" data-category="ai">
 
@@ -331,8 +361,8 @@
           <p>Free AI &amp; tech class recordings, notes and PDF resources for students.</p>
 
           <div class="tool-meta">
-            <span>Education</span>
-            <span>AI</span>
+            <span>Learning</span>
+            <span>Free</span>
             <span class="tool-status">Open Classes →</span>
           </div>
         </div>
@@ -352,95 +382,89 @@
 
   <div class="no-results" id="noResults">
     <h2>🔍 No tools found</h2>
-    <p>Try another search keyword or category.</p>
+    <p>Try a different search term or filter.</p>
   </div>
 
-  <!-- CTA -->
-  <section class="section">
-    <div class="cta-band">
-      <h2>More tools coming soon!</h2>
-      <p>
-        I'm continuously building useful tools and utilities.
-        Stay tuned for new updates.
-      </p>
-      <a href="contact.html" class="btn">Suggest a Tool →</a>
-    </div>
-  </section>
+  <div class="card" style="margin-top:40px;text-align:center;padding:28px 20px;">
+    <h2>More tools coming soon!</h2>
+    <p style="color:var(--text-secondary);margin:8px 0 0;">
+      I'm continuously building useful tools and utilities.
+    </p>
+  </div>
 
 </div>
 
+<script src="js/footer.js"></script>
 <script>
-  // JSON FORMATTER
-
-  function formatJSON() {
-    const input = document.getElementById("jsonInput").value;
-    const output = document.getElementById("jsonOutput");
-    const message = document.getElementById("jsonMessage");
-
-    try {
-      const parsed = JSON.parse(input);
-      output.textContent = JSON.stringify(parsed, null, 4);
-      message.textContent = "✓ Valid JSON formatted successfully!";
-      message.className = "json-message success";
-    } catch (error) {
-      output.textContent = "";
-      message.textContent = "✕ Invalid JSON: " + error.message;
-      message.className = "json-message error";
+  // Mobile menu
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.querySelector('.menu-btn');
+    const nav = document.querySelector('.nav');
+    if (menuBtn && nav) {
+      menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
     }
-  }
+  });
 
-  function minifyJSON() {
-    const input = document.getElementById("jsonInput").value;
-    const output = document.getElementById("jsonOutput");
-    const message = document.getElementById("jsonMessage");
+  // JSON Formatter Demo (if present)
+  function formatJSON() {
+    const input = document.getElementById('jsonInput');
+    const output = document.getElementById('jsonOutput');
+    const message = document.getElementById('jsonMessage');
+    if (!input || !output || !message) return;
 
     try {
-      output.textContent = JSON.stringify(JSON.parse(input));
-      message.textContent = "✓ JSON minified successfully!";
-      message.className = "json-message success";
+      const parsed = JSON.parse(input.value);
+      output.textContent = JSON.stringify(parsed, null, 2);
+      message.textContent = '✓ Valid JSON formatted';
+      message.className = 'json-message success';
     } catch (error) {
-      message.textContent = "✕ Invalid JSON: " + error.message;
-      message.className = "json-message error";
+      message.textContent = '✕ Invalid JSON: ' + error.message;
+      message.className = 'json-message error';
     }
   }
 
   function clearJSON() {
-    document.getElementById("jsonInput").value = "";
-    document.getElementById("jsonOutput").textContent = "";
-    document.getElementById("jsonMessage").textContent = "";
+    const input = document.getElementById('jsonInput');
+    const output = document.getElementById('jsonOutput');
+    const message = document.getElementById('jsonMessage');
+    if (input) input.value = '';
+    if (output) output.textContent = '';
+    if (message) message.textContent = '';
   }
 
   function copyJSON() {
-    const output = document.getElementById("jsonOutput");
-
-    if (!output.textContent ||
-        output.textContent === "Formatted JSON will appear here...") {
+    const output = document.getElementById('jsonOutput');
+    const message = document.getElementById('jsonMessage');
+    if (!output || !output.textContent ||
+        output.textContent === 'Formatted JSON will appear here...') {
       return;
     }
 
     navigator.clipboard.writeText(output.textContent)
       .then(() => {
-        const message = document.getElementById("jsonMessage");
-        message.textContent = "✓ Copied to clipboard!";
-        message.className = "json-message success";
+        if (message) {
+          message.textContent = '✓ Copied to clipboard!';
+          message.className = 'json-message success';
+        }
       })
       .catch(() => {
-        const message = document.getElementById("jsonMessage");
-        message.textContent = "Unable to copy. Please copy manually.";
-        message.className = "json-message error";
+        if (message) {
+          message.textContent = 'Unable to copy. Please copy manually.';
+          message.className = 'json-message error';
+        }
       });
   }
 
 
   // SEARCH AND CATEGORY FILTER
 
-  const searchInput = document.getElementById("toolSearch");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".tool-card");
-  const sections = document.querySelectorAll(".tools-category");
-  const noResults = document.getElementById("noResults");
+  const searchInput = document.getElementById('toolSearch');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.tool-card');
+  const sections = document.querySelectorAll('.tools-category');
+  const noResults = document.getElementById('noResults');
 
-  let activeFilter = "all";
+  let activeFilter = 'all';
 
   function filterTools() {
     const query = searchInput.value.toLowerCase().trim();
@@ -448,17 +472,17 @@
 
     cards.forEach(card => {
       const name = card.dataset.name.toLowerCase();
-      const title = card.querySelector("h3").textContent.toLowerCase();
-      const description = card.querySelector("p").textContent.toLowerCase();
+      const title = card.querySelector('h3').textContent.toLowerCase();
+      const description = card.querySelector('p').textContent.toLowerCase();
 
       const matchesSearch =
         name.includes(query) ||
         title.includes(query) ||
         description.includes(query);
 
-      const category = card.closest(".tools-category").dataset.category;
+      const category = card.closest('.tools-category').dataset.category;
       const matchesCategory =
-        activeFilter === "all" || category === activeFilter;
+        activeFilter === 'all' || category === activeFilter;
 
       const visible = matchesSearch && matchesCategory;
 
@@ -469,34 +493,28 @@
 
     sections.forEach(section => {
       const visibleCards = section.querySelectorAll(
-        ".tool-card:not([hidden])"
+        '.tool-card:not([hidden])'
       );
 
       section.hidden = visibleCards.length === 0;
     });
 
-    noResults.classList.toggle("show", visibleCount === 0);
+    noResults.classList.toggle('show', visibleCount === 0);
   }
 
-  searchInput.addEventListener("input", filterTools);
+  if (searchInput) {
+    searchInput.addEventListener('input', filterTools);
+  }
 
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      filterButtons.forEach(btn => btn.classList.remove("active"));
-
-      button.classList.add("active");
-      activeFilter = button.dataset.filter;
-
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
       filterTools();
     });
   });
-
-  // Initial state
-  filterTools();
 </script>
-
-<script src="js/schema.js"></script>
-<script src="js/footer.js"></script>
 
 </body>
 </html>
