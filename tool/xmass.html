@@ -123,13 +123,13 @@
 
     .level-dot.done {
       background: var(--success);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.45);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
     }
 
     .level-dot.current {
       background: var(--accent);
-      transform: scale(1.25);
-      box-shadow: 0 0 10px rgba(99, 102, 241, 0.55);
+      transform: scale(1.3);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
     }
 
     .grid-container {
@@ -167,6 +167,11 @@
       opacity: 0.95;
     }
 
+    .tile.powered {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+    }
+
     .tile svg {
       width: 100%;
       height: 100%;
@@ -187,7 +192,7 @@
 
     .powered .wire {
       stroke: #22d3ee;
-      filter: drop-shadow(0 0 6px #22d3ee);
+      filter: drop-shadow(0 0 8px #22d3ee) drop-shadow(0 0 16px rgba(34, 211, 238, 0.4));
     }
 
     .btn-row {
@@ -241,14 +246,15 @@
     #win-message {
       display: none;
       margin-top: 14px;
-      padding: 12px 14px;
-      background: var(--success-soft);
+      padding: 14px 18px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(16, 185, 129, 0.1));
       border: 1px solid var(--success);
       color: var(--success);
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      animation: popIn 0.35s ease;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
     }
 
     @keyframes popIn {
@@ -371,73 +377,73 @@
     const levels = [
       // Level 1 — Easy intro
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 },
-        { type: 'L_TURN', rot: 0 },          { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 },
-        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 180 },
-        { type: 'L_TURN', rot: 270 },        { type: 'I', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 },
+        { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 },
+        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 180 },
+        { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L', rot: 0, fixed: true }
       ],
       // Level 2
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 },
-        { type: 'I', rot: 0 },               { type: 'T', rot: 180 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 270 },
-        { type: 'L_TURN', rot: 180 },        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
-        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 270 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'L_TURN', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 },
+        { type: 'I', rot: 0 }, { type: 'T', rot: 180 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 270 },
+        { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
+        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 270 }, { type: 'L', rot: 0, fixed: true }
       ],
       // Level 3
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 0 }, { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 },
-        { type: 'L_TURN', rot: 90 },         { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 90 }, { type: 'I', rot: 0 },
-        { type: 'I', rot: 0 },               { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 0 }, { type: 'L_TURN', rot: 180 },
-        { type: 'L_TURN', rot: 270 },        { type: 'I', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'I', rot: 0 }, { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 },
+        { type: 'L_TURN', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 90 }, { type: 'I', rot: 0 },
+        { type: 'I', rot: 0 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 0 }, { type: 'L_TURN', rot: 180 },
+        { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L', rot: 0, fixed: true }
       ],
-      // Level 4
+      // Level 4 — Fixed & solvable
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 90 },
-        { type: 'T', rot: 180 },             { type: 'I', rot: 0 }, { type: 'T', rot: 270 }, { type: 'I', rot: 90 },
-        { type: 'L_TURN', rot: 270 },        { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 0 },
-        { type: 'I', rot: 90 },              { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
+        { type: 'L_TURN', rot: 90 }, { type: 'T', rot: 180 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 270 },
+        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 270 }, { type: 'I', rot: 180 },
+        { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 270 }, { type: 'L_TURN', rot: 90 }, { type: 'L', rot: 0, fixed: true }
       ],
       // Level 5
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 0 },
-        { type: 'L_TURN', rot: 180 },        { type: 'T', rot: 90 }, { type: 'T', rot: 180 }, { type: 'L_TURN', rot: 270 },
-        { type: 'I', rot: 0 },               { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 90 }, { type: 'T', rot: 0 },
-        { type: 'L_TURN', rot: 0 },          { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 0 },
+        { type: 'L_TURN', rot: 180 }, { type: 'T', rot: 90 }, { type: 'T', rot: 180 }, { type: 'L_TURN', rot: 270 },
+        { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 90 }, { type: 'T', rot: 0 },
+        { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'L', rot: 0, fixed: true }
       ],
       // Level 6 — harder
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'T', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 270 },
-        { type: 'L_TURN', rot: 0 },          { type: 'I', rot: 90 }, { type: 'T', rot: 180 }, { type: 'I', rot: 90 },
-        { type: 'T', rot: 270 },             { type: 'L_TURN', rot: 180 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
-        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 0 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'T', rot: 90 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 270 },
+        { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 90 }, { type: 'T', rot: 180 }, { type: 'I', rot: 90 },
+        { type: 'T', rot: 270 }, { type: 'L_TURN', rot: 180 }, { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 },
+        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 0 }, { type: 'L', rot: 0, fixed: true }
       ],
       // Level 7
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 90 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 180 },
-        { type: 'I', rot: 0 },               { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'T', rot: 90 },
-        { type: 'L_TURN', rot: 180 },        { type: 'T', rot: 180 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 0 },
-        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'L_TURN', rot: 90 }, { type: 'T', rot: 0 }, { type: 'L_TURN', rot: 180 },
+        { type: 'I', rot: 0 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'T', rot: 90 },
+        { type: 'L_TURN', rot: 180 }, { type: 'T', rot: 180 }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 0 },
+        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 }, { type: 'L', rot: 0, fixed: true }
       ],
       // Level 8
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 90 }, { type: 'T', rot: 270 },
-        { type: 'T', rot: 90 },              { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 },
-        { type: 'L_TURN', rot: 0 },          { type: 'I', rot: 0 }, { type: 'T', rot: 180 }, { type: 'I', rot: 90 },
-        { type: 'I', rot: 90 },              { type: 'L_TURN', rot: 270 }, { type: 'L_TURN', rot: 180 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 90 }, { type: 'T', rot: 270 },
+        { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 },
+        { type: 'L_TURN', rot: 0 }, { type: 'I', rot: 0 }, { type: 'T', rot: 180 }, { type: 'I', rot: 90 },
+        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 270 }, { type: 'L_TURN', rot: 180 }, { type: 'L', rot: 0, fixed: true }
       ],
       // Level 9
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'T', rot: 180 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 },
-        { type: 'L_TURN', rot: 90 },         { type: 'I', rot: 0 }, { type: 'T', rot: 90 }, { type: 'T', rot: 0 },
-        { type: 'I', rot: 0 },               { type: 'L_TURN', rot: 180 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 },
-        { type: 'L_TURN', rot: 270 },        { type: 'T', rot: 270 }, { type: 'I', rot: 0 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'T', rot: 180 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 },
+        { type: 'L_TURN', rot: 90 }, { type: 'I', rot: 0 }, { type: 'T', rot: 90 }, { type: 'T', rot: 0 },
+        { type: 'I', rot: 0 }, { type: 'L_TURN', rot: 180 }, { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 },
+        { type: 'L_TURN', rot: 270 }, { type: 'T', rot: 270 }, { type: 'I', rot: 0 }, { type: 'L', rot: 0, fixed: true }
       ],
       // Level 10 — challenge
       [
-        { type: 'B', rot: 0, fixed: true },  { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 },
-        { type: 'T', rot: 180 },             { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 },
-        { type: 'I', rot: 0 },               { type: 'T', rot: 0 }, { type: 'T', rot: 270 }, { type: 'L_TURN', rot: 90 },
-        { type: 'L_TURN', rot: 270 },        { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'L', rot: 0, fixed: true }
+        { type: 'B', rot: 0, fixed: true }, { type: 'L_TURN', rot: 0 }, { type: 'T', rot: 90 }, { type: 'L_TURN', rot: 270 },
+        { type: 'T', rot: 180 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 180 }, { type: 'I', rot: 0 },
+        { type: 'I', rot: 0 }, { type: 'T', rot: 0 }, { type: 'T', rot: 270 }, { type: 'L_TURN', rot: 90 },
+        { type: 'L_TURN', rot: 270 }, { type: 'I', rot: 90 }, { type: 'L_TURN', rot: 0 }, { type: 'L', rot: 0, fixed: true }
       ]
     ];
 
