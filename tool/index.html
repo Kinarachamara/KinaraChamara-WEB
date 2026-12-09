@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Daily Words • Kinara Tools</title>
+<meta name="description" content="Learn everyday German vocabulary with Sinhala & English meanings, pronunciation, dictation, spelling and example sentences.">
+<style>
+:root{
+  --bg:#0b1220;
+  --bg2:#111a2e;
+  --panel:#17233a;
+  --card:#1c2b45;
+  --card2:#243553;
+  --text:#f0f5ff;
+  --muted:#9aadc4;
+  --accent:#6ee7b7;
+  --accent2:#34d399;
+  --accent-dim:#064e3b;
+  --line:#2d3f5c;
+  --danger:#f87171;
+  --warning:#fbbf24;
+  --radius:18px;
+  --shadow:0 20px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%,#1e3a5f 0%,transparent 55%),
+    radial-gradient(circle at 90% 80%,#0f2a24 0%,transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  line-height:1.5;
+  padding:20px 14px 40px;
+}
+main{max-width:920px;margin:0 auto}
+
+/* Header */
+.header{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;
+  gap:14px;margin-bottom:8px;
+}
+h1{
+  font-size:clamp(1.7rem,5vw,2.5rem);
+  font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#fff 30%,var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--accent-dim);color:var(--accent);
+  border:1px solid rgba(110,231,183,.25);
+  font-size:.78rem;font-weight:600;
+  padding:6px 12px;border-radius:999px;
+}
+.sub{color:var(--muted);font-size:.95rem;margin:6px 0 20px}
+
+/* Toolbar */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;
+}
+.toolbar input,.toolbar select{
+  flex:1;min-width:140px;
+  background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;font:inherit;
+}
+.toolbar input:focus,.toolbar select:focus{outline:none;border-color:var(--accent)}
+
+/* Mode tabs */
+.modes{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;
+}
+.modes button{
+  background:var(--panel);color:var(--muted);
+  border:1px solid var(--line);border-radius:12px;
+  padding:10px 16px;font:inherit;font-weight:600;
+  cursor:pointer;transition:.18s;
+}
+.modes button:hover{color:var(--text);border-color:var(--accent)}
+.modes button.active{
+  background:var(--accent);color:#06281a;
+  border-color:transparent;box-shadow:0 4px 18px rgba(110,231,183,.25);
+}
+
+/* Stage / Card */
+.stage,.panel-box{
+  background:linear-gradient(160deg,var(--card) 0%,var(--bg2) 100%);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:clamp(18px,4vw,32px);
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+}
+.meta{
+  display:flex;justify-content:space-between;align-items:center;
+  color:var(--muted);font-size:.88rem;gap:10px;flex-wrap:wrap;
+}
+.progress{
+  height:6px;background:#0a1220;border-radius:99px;
+  overflow:hidden;margin:14px 0 20px;
+}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .25s}
+
+.card{
+  max-width:640px;margin:0 auto 20px;
+  min-height:280px;
+  background:linear-gradient(155deg,var(--card2),var(--panel));
+  border:1px solid #3a5070;
+  border-radius:22px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:28px 22px;text-align:center;
+  cursor:pointer;user-select:none;
+  transition:transform .15s,box-shadow .15s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.card:active{transform:scale(.99)}
+.face-label{
+  font-size:.75rem;font-weight:700;letter-spacing:.12em;
+  color:var(--accent);margin-bottom:10px;text-transform:uppercase;
+}
+.word{
+  font-size:clamp(2.1rem,8vw,3.5rem);
+  font-weight:800;line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.hint{color:var(--muted);font-size:.9rem;margin-top:12px}
+.meaning{font-size:1.5rem;font-weight:700;margin-top:8px}
+.english{color:var(--accent);font-size:1.15rem;margin-top:6px}
+.desc{
+  max-width:540px;margin:16px auto 0;
+  background:rgba(0,0,0,.25);border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px;
+  text-align:left;font-size:.92rem;line-height:1.7;color:#dce6f5;
+}
+.desc strong{display:block;color:var(--accent);font-size:.78rem;margin-bottom:4px;letter-spacing:.04em}
+.example-box{
+  max-width:540px;margin:14px auto 0;
+  background:rgba(110,231,183,.06);border:1px solid rgba(110,231,183,.2);
+  border-radius:14px;padding:12px 16px;text-align:left;
+}
+.example-box .ex-de{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.example-box .ex-en{color:var(--accent);font-size:.95rem}
+.example-box .ex-si{color:var(--muted);font-size:.9rem;margin-top:2px}
+
+/* Buttons */
+.actions,.nav{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:10px;
+}
+.nav{margin-top:14px}
+button{
+  font:inherit;border-radius:12px;border:1px solid var(--line);
+  padding:11px 16px;background:var(--panel);color:var(--text);
+  cursor:pointer;transition:.18s;
+}
+button:hover{transform:translateY(-1px);border-color:var(--accent)}
+button:active{transform:scale(.98)}
+button.primary{
+  background:var(--accent);color:#06281a;
+  border-color:transparent;font-weight:700;
+}
+button.primary:hover{background:var(--accent2)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* Spelling / Dictation panels */
+.spell-prompt{
+  font-size:clamp(1.6rem,5vw,2.3rem);
+  font-weight:800;margin:18px 0 6px;text-align:center;
+}
+.spell-sub{color:var(--muted);text-align:center;margin-bottom:8px}
+.spell-input{
+  display:block;width:100%;max-width:480px;margin:16px auto;
+  background:#0c1524;color:var(--text);
+  border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;font-size:1.25rem;text-align:center;
+}
+.spell-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(110,231,183,.15)}
+.feedback{
+  min-height:52px;margin:12px auto;max-width:520px;
+  text-align:center;line-height:1.55;font-size:1rem;
+}
+.good{color:var(--accent);font-weight:600}
+.bad{color:var(--danger);font-weight:600}
+.mastery-note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:14px;line-height:1.6}
+
+/* Stats bar */
+.stats{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+  margin-bottom:18px;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:10px 16px;text-align:center;min-width:100px;
+}
+.stat b{display:block;font-size:1.3rem;color:var(--accent)}
+.stat span{font-size:.78rem;color:var(--muted)}
+
+/* Footer */
+.footer{
+  text-align:center;color:var(--muted);font-size:.82rem;
+  margin-top:24px;line-height:1.6;
+}
+.footer a{color:var(--accent);text-decoration:none}
+.footer code{background:var(--panel);padding:2px 7px;border-radius:6px;font-size:.8rem}
+
+/* Hidden panels */
+.hidden{display:none !important}
+
+/* Responsive */
+@media(max-width:540px){
+  body{padding:16px 10px 32px}
+  .toolbar>*{width:100%}
+  .card{min-height:240px;padding:22px 16px}
+  .modes button{flex:1;min-width:calc(50% - 6px);text-align:center;padding:10px 8px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="header">
+    <div>
+      <h1>🇩🇪 German Daily Words</h1>
+      <p class="sub">දෛනික ජර්මන් වචන • Sinhala + English • Pronunciation + Dictation</p>
+    </div>
+    <span class="badge">A1–A2 • 90 words</span>
+  </div>
+
+  <div class="stats" id="statsBar">
+    <div class="stat"><b id="statTotal">0</b><span>Total words</span></div>
+    <div class="stat"><b id="statMastered">0</b><span>Mastered</span></div>
+    <div class="stat"><b id="statStreak">0</b><span>Best streak</span></div>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search German / English / සිංහල..." autocomplete="off">
+    <select id="category"><option value="all">All categories</option></select>
+  </div>
+
+  <div class="modes">
+    <button id="modeFlash" class="active">🃏 Flashcards</button>
+    <button id="modeSpell">✍️ Spelling</button>
+    <button id="modeDict">🎧 Dictation</button>
+    <button id="modeSent">💬 Sentences</button>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <section class="stage" id="panelFlash">
+    <div class="meta">
+      <span id="counter">Loading...</span>
+      <span id="categoryLabel"></span>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Flip card">
+      <div class="face-label" id="faceLabel">GERMAN</div>
+      <div class="word" id="german">...</div>
+      <div class="hint" id="tapHint">Tap card to reveal meaning</div>
+      <div id="back" class="hidden">
+        <div class="meaning" id="sinhala"></div>
+        <div class="english" id="english"></div>
+        <div class="desc">
+          <strong>සිංහල විස්තරය</strong>
+          <span id="description"></span>
+        </div>
+        <div class="example-box" id="exampleBox">
+          <div class="ex-de" id="exDe"></div>
+          <div class="ex-en" id="exEn"></div>
+          <div class="ex-si" id="exSi"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="flipBtn">Show meaning</button>
+      <button id="speakBtn">🔊 Hear</button>
+      <button id="shuffleBtn">↻ Shuffle</button>
+    </div>
+    <div class="nav">
+      <button id="prevBtn">← Previous</button>
+      <button id="nextBtn">Next →</button>
+    </div>
+    <p class="mastery-note">Pronunciation uses your browser’s German voice (if available).</p>
+  </section>
+
+  <!-- SPELLING -->
+  <section class="panel-box hidden" id="panelSpell">
+    <div class="meta">
+      <span id="spellCounter">Spelling practice</span>
+      <span id="spellMastered">Mastered: 0</span>
+    </div>
+    <div class="progress"><div class="bar" id="spellBar"></div></div>
+    <div class="face-label" style="text-align:center">TYPE THE GERMAN WORD</div>
+    <div class="spell-prompt" id="spellSinhala">...</div>
+    <div class="spell-sub" id="spellEnglish"></div>
+    <input class="spell-input" id="spellAnswer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="German word...">
+    <div class="actions">
+      <button class="primary" id="checkSpell">Check</button>
+      <button id="hearSpell">🔊 Hear word</button>
+      <button id="skipSpell">Skip</button>
+    </div>
+    <div class="feedback" id="spellFeedback" aria-live="polite"></div>
+    <p class="mastery-note">3 correct answers in a row → Mastered. Progress is saved on this device.</p>
+    <div class="nav">
+      <button id="resetMastery">Reset progress</button>
+      <button id="reviewMastered">Review mastered</button>
+    </div>
+  </section>
+
+  <!-- DICTATION (Listening) -->
+  <section class="panel-box hidden" id="panelDict">
+    <div class="meta">
+      <span id="dictCounter">Listening Dictation</span>
+      <span id="dictScore">Score: 0</span>
+    </div>
+    <div class="progress"><div class="bar" id="dictBar"></div></div>
+    <div class="face-label" style="text-align:center">LISTEN & TYPE</div>
+    <div class="spell-prompt" style="font-size:1.4rem;color:var(--muted)">🔊 Click “Play” then type what you hear</div>
+    <div class="spell-sub" id="dictHint" style="min-height:24px"></div>
+    <input class="spell-input" id="dictAnswer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the German word or phrase...">
+    <div class="actions">
+      <button class="primary" id="playDict">🔊 Play</button>
+      <button id="checkDict">Check</button>
+      <button id="showDict">Show answer</button>
+      <button id="nextDict">Next →</button>
+    </div>
+    <div class="feedback" id="dictFeedback" aria-live="polite"></div>
+    <p class="mastery-note">Tip: Play several times. After you check, the meaning and example will appear.</p>
+  </section>
+
+  <!-- SENTENCES -->
+  <section class="panel-box hidden" id="panelSent">
+    <div class="meta">
+      <span id="sentCounter">Example Sentences</span>
+      <span id="sentCat"></span>
+    </div>
+    <div class="progress"><div class="bar" id="sentBar"></div></div>
+
+    <div class="card" style="cursor:default;min-height:220px" id="sentCard">
+      <div class="face-label">EXAMPLE</div>
+      <div class="word" style="font-size:clamp(1.4rem,5vw,2.1rem)" id="sentDe">...</div>
+      <div class="english" id="sentEn" style="margin-top:14px"></div>
+      <div class="meaning" id="sentSi" style="font-size:1.15rem;margin-top:6px"></div>
+      <div class="desc" style="margin-top:16px">
+        <strong>KEY WORD</strong>
+        <span id="sentWord"></span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="speakSent">🔊 Hear sentence</button>
+      <button id="speakWordSent">🔊 Hear word</button>
+    </div>
+    <div class="nav">
+      <button id="prevSent">← Previous</button>
+      <button id="nextSent">Next →</button>
+      <button id="shuffleSent">↻ Shuffle</button>
+    </div>
+  </section>
+
+  <p class="footer">
+    Made for <strong>kinarachamara.com</strong> tools • Edit <code>words.json</code> to add more words.<br>
+    Keep both files in the same folder. Works offline after first load.
+  </p>
+</main>
+
+<script>
+/* ========== STATE ========== */
+let allWords = [];
+let filtered = [];
+let index = 0;
+let revealed = false;
+let currentMode = 'flash';
+
+const STORAGE_KEY = 'germanDailyMastery_v2';
+let mastery = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let spellQueue = [];
+let currentSpell = null;
+let reviewMastered = false;
+let dictIndex = 0;
+let dictScore = 0;
+let dictRevealed = false;
+let sentIndex = 0;
+
+const $ = id => document.getElementById(id);
+
+/* ========== INIT ========== */
+async function init() {
+  try {
+    const res = await fetch('./words.json');
+    if (!res.ok) throw new Error('words.json missing');
+    allWords = await res.json();
+    const cats = [...new Set(allWords.map(w => w.category))].sort();
+    cats.forEach(c => {
+      const o = document.createElement('option');
+      o.value = c; o.textContent = c;
+      $('category').appendChild(o);
+    });
+    updateStats();
+    applyFilter();
+    // Preload voices
+    if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  } catch (e) {
+    $('german').textContent = 'Could not load words.json';
+    $('tapHint').textContent = 'Keep index.html and words.json together. Use a local server or GitHub Pages.';
+    console.error(e);
+  }
+}
+
+function saveMastery() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(mastery));
+  updateStats();
+}
+
+function isMastered(w) {
+  return (mastery[w.id]?.streak || 0) >= 3;
+}
+
+function updateStats() {
+  const total = allWords.length;
+  const done = allWords.filter(isMastered).length;
+  let best = 0;
+  Object.values(mastery).forEach(m => { if (m.streak > best) best = m.streak; });
+  $('statTotal').textContent = total;
+  $('statMastered').textContent = done;
+  $('statStreak').textContent = best;
+}
+
+/* ========== FILTER ========== */
+function applyFilter() {
+  const q = $('search').value.trim().toLowerCase();
+  const cat = $('category').value;
+  filtered = allWords.filter(w => {
+    const matchCat = cat === 'all' || w.category === cat;
+    const matchQ = !q || [w.german, w.english, w.sinhala, w.category].some(v =>
+      (v || '').toLowerCase().includes(q)
+    );
+    return matchCat && matchQ;
+  });
+  index = 0;
+  dictIndex = 0;
+  sentIndex = 0;
+  if (currentMode === 'flash') renderFlash();
+  else if (currentMode === 'spell') startSpelling(reviewMastered);
+  else if (currentMode === 'dict') renderDict();
+  else if (currentMode === 'sent') renderSent();
+}
+
+/* ========== SPEECH ========== */
+function speak(text, rate = 0.85) {
+  if (!('speechSynthesis' in window)) {
+    alert('Speech not supported in this browser.');
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = rate;
+  const voices = speechSynthesis.getVoices();
+  const de = voices.find(v => v.lang.toLowerCase().startsWith('de'));
+  if (de) u.voice = de;
+  speechSynthesis.speak(u);
+}
+
+/* ========== FLASHCARDS ========== */
+function renderFlash() {
+  if (!filtered.length) {
+    $('counter').textContent = 'No words found';
+    $('german').textContent = 'Try another search';
+    $('back').classList.add('hidden');
+    $('tapHint').textContent = '';
+    $('categoryLabel').textContent = '';
+    $('bar').style.width = '0';
+    return;
+  }
+  const w = filtered[index];
+  revealed = false;
+  $('counter').textContent = `Card ${index + 1} of ${filtered.length}`;
+  $('categoryLabel').textContent = w.category;
+  $('german').textContent = w.german;
+  $('sinhala').textContent = w.sinhala;
+  $('english').textContent = w.english;
+  $('description').textContent = w.description_si || '';
+  $('exDe').textContent = w.example_de || '';
+  $('exEn').textContent = w.example_en || '';
+  $('exSi').textContent = w.example_si || '';
+  $('exampleBox').style.display = w.example_de ? 'block' : 'none';
+  $('faceLabel').textContent = 'GERMAN';
+  $('tapHint').classList.remove('hidden');
+  $('tapHint').textContent = 'Tap card to reveal meaning';
+  $('back').classList.add('hidden');
+  $('flipBtn').textContent = 'Show meaning';
+  $('bar').style.width = `${((index + 1) / filtered.length) * 100}%`;
+}
+
+function flip() {
+  if (!filtered.length) return;
+  revealed = !revealed;
+  $('back').classList.toggle('hidden', !revealed);
+  $('faceLabel').textContent = revealed ? 'MEANING' : 'GERMAN';
+  $('tapHint').classList.toggle('hidden', revealed);
+  $('flipBtn').textContent = revealed ? 'Hide meaning' : 'Show meaning';
+}
+
+/* ========== SPELLING ========== */
+function startSpelling(includeDone = false) {
+  reviewMastered = includeDone;
+  const pool = filtered.length ? filtered : allWords;
+  spellQueue = pool.filter(w => includeDone ? isMastered(w) : !isMastered(w));
+  spellQueue.sort(() => Math.random() - 0.5);
+  $('spellFeedback').textContent = '';
+  showSpellCard();
+}
+
+function showSpellCard() {
+  const done = allWords.filter(isMastered).length;
+  $('spellMastered').textContent = `Mastered: ${done}/${allWords.length}`;
+  $('spellBar').style.width = `${(done / Math.max(1, allWords.length)) * 100}%`;
+
+  if (!spellQueue.length) {
+    $('spellCounter').textContent = reviewMastered ? 'No mastered words yet' : 'All words mastered! 🎉';
+    $('spellSinhala').textContent = reviewMastered ? 'Master some words first.' : 'Excellent work!';
+    $('spellEnglish').textContent = '';
+    $('spellAnswer').value = '';
+    $('spellAnswer').disabled = true;
+    $('checkSpell').disabled = true;
+    currentSpell = null;
+    return;
+  }
+  $('spellAnswer').disabled = false;
+  $('checkSpell').disabled = false;
+  currentSpell = spellQueue[0];
+  $('spellCounter').textContent = `${spellQueue.length} left in this round`;
+  $('spellSinhala').textContent = currentSpell.sinhala;
+  $('spellEnglish').textContent = currentSpell.english;
+  $('spellAnswer').value = '';
+  $('spellFeedback').textContent = '';
+  $('spellAnswer').focus();
+}
+
+function checkSpelling() {
+  if (!currentSpell) return;
+  const typed = $('spellAnswer').value.trim().toLocaleLowerCase('de-DE');
+  const answer = currentSpell.german.trim().toLocaleLowerCase('de-DE');
+  if (!typed) {
+    $('spellFeedback').innerHTML = '<span class="bad">කරුණාකර පිළිතුර ටයිප් කරන්න.</span>';
+    return;
+  }
+  mastery[currentSpell.id] = mastery[currentSpell.id] || { streak: 0 };
+  spellQueue.shift();
+
+  if (typed === answer) {
+    mastery[currentSpell.id].streak = Math.min(3, (mastery[currentSpell.id].streak || 0) + 1);
+    saveMastery();
+    if (isMastered(currentSpell)) {
+      $('spellFeedback').innerHTML = `<span class="good">හරි! 🎉 ${currentSpell.german} — Mastered!</span>`;
+    } else {
+      $('spellFeedback').innerHTML = `<span class="good">හරි! ✓ තව ${3 - mastery[currentSpell.id].streak} වතාවක් නිවැරදිව ලියන්න.</span>`;
+      spellQueue.push(currentSpell);
+    }
+  } else {
+    mastery[currentSpell.id].streak = 0;
+    saveMastery();
+    $('spellFeedback').innerHTML = `<span class="bad">තව ටිකක් පුහුණු වෙමු. නිවැරදි: <b>${currentSpell.german}</b></span>`;
+    spellQueue.push(currentSpell);
+  }
+  currentSpell = null;
+  setTimeout(showSpellCard, 1100);
+}
+
+/* ========== DICTATION ========== */
+function renderDict() {
+  const list = filtered.length ? filtered : allWords;
+  if (!list.length) {
+    $('dictCounter').textContent = 'No words';
+    return;
+  }
+  if (dictIndex >= list.length) dictIndex = 0;
+  const w = list[dictIndex];
+  dictRevealed = false;
+  $('dictCounter').textContent = `Word ${dictIndex + 1} of ${list.length}`;
+  $('dictScore').textContent = `Score: ${dictScore}`;
+  $('dictBar').style.width = `${((dictIndex + 1) / list.length) * 100}%`;
+  $('dictAnswer').value = '';
+  $('dictFeedback').textContent = '';
+  $('dictHint').textContent = '';
+  $('dictAnswer').focus();
+}
+
+function checkDict() {
+  const list = filtered.length ? filtered : allWords;
+  if (!list.length) return;
+  const w = list[dictIndex];
+  const typed = $('dictAnswer').value.trim().toLocaleLowerCase('de-DE');
+  const answer = w.german.trim().toLocaleLowerCase('de-DE');
+  if (!typed) {
+    $('dictFeedback').innerHTML = '<span class="bad">කරුණාකර අහලා type කරන්න.</span>';
+    return;
+  }
+  if (typed === answer) {
+    dictScore++;
+    $('dictFeedback').innerHTML = `<span class="good">හරි! 🎉 ${w.german}</span><br><small>${w.sinhala} • ${w.english}</small>`;
+    if (w.example_de) {
+      $('dictFeedback').innerHTML += `<br><small style="color:var(--muted)">${w.example_de}</small>`;
+    }
+  } else {
+    $('dictFeedback').innerHTML = `<span class="bad">වැරදියි. නිවැරදි: <b>${w.german}</b></span><br><small>${w.sinhala} • ${w.english}</small>`;
+  }
+  $('dictScore').textContent = `Score: ${dictScore}`;
+  dictRevealed = true;
+}
+
+/* ========== SENTENCES ========== */
+function renderSent() {
+  const list = filtered.length ? filtered : allWords;
+  const withEx = list.filter(w => w.example_de);
+  if (!withEx.length) {
+    $('sentDe').textContent = 'No example sentences in this filter';
+    $('sentEn').textContent = '';
+    $('sentSi').textContent = '';
+    $('sentWord').textContent = '';
+    $('sentCounter').textContent = '0 sentences';
+    $('sentBar').style.width = '0';
+    return;
+  }
+  if (sentIndex >= withEx.length) sentIndex = 0;
+  const w = withEx[sentIndex];
+  $('sentCounter').textContent = `Sentence ${sentIndex + 1} of ${withEx.length}`;
+  $('sentCat').textContent = w.category;
+  $('sentDe').textContent = w.example_de;
+  $('sentEn').textContent = w.example_en || '';
+  $('sentSi').textContent = w.example_si || '';
+  $('sentWord').textContent = `${w.german} — ${w.sinhala} (${w.english})`;
+  $('sentBar').style.width = `${((sentIndex + 1) / withEx.length) * 100}%`;
+}
+
+/* ========== MODE SWITCH ========== */
+function switchMode(mode) {
+  currentMode = mode;
+  $('panelFlash').classList.toggle('hidden', mode !== 'flash');
+  $('panelSpell').classList.toggle('hidden', mode !== 'spell');
+  $('panelDict').classList.toggle('hidden', mode !== 'dict');
+  $('panelSent').classList.toggle('hidden', mode !== 'sent');
+
+  $('modeFlash').classList.toggle('active', mode === 'flash');
+  $('modeSpell').classList.toggle('active', mode === 'spell');
+  $('modeDict').classList.toggle('active', mode === 'dict');
+  $('modeSent').classList.toggle('active', mode === 'sent');
+
+  if (mode === 'flash') renderFlash();
+  else if (mode === 'spell') startSpelling(false);
+  else if (mode === 'dict') { dictScore = 0; renderDict(); }
+  else if (mode === 'sent') renderSent();
+}
+
+/* ========== EVENTS ========== */
+$('card').addEventListener('click', flip);
+$('card').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+});
+$('flipBtn').onclick = flip;
+$('speakBtn').onclick = () => { if (filtered[index]) speak(filtered[index].german); };
+$('nextBtn').onclick = () => { if (filtered.length) { index = (index + 1) % filtered.length; renderFlash(); } };
+$('prevBtn').onclick = () => { if (filtered.length) { index = (index - 1 + filtered.length) % filtered.length; renderFlash(); } };
+$('shuffleBtn').onclick = () => { if (filtered.length) { index = Math.floor(Math.random() * filtered.length); renderFlash(); } };
+
+$('search').addEventListener('input', applyFilter);
+$('category').addEventListener('change', applyFilter);
+
+$('modeFlash').onclick = () => switchMode('flash');
+$('modeSpell').onclick = () => switchMode('spell');
+$('modeDict').onclick = () => switchMode('dict');
+$('modeSent').onclick = () => switchMode('sent');
+
+$('checkSpell').onclick = checkSpelling;
+$('spellAnswer').addEventListener('keydown', e => { if (e.key === 'Enter') checkSpelling(); });
+$('hearSpell').onclick = () => { if (currentSpell) speak(currentSpell.german); };
+$('skipSpell').onclick = () => {
+  if (currentSpell) { spellQueue.push(spellQueue.shift()); showSpellCard(); }
+};
+$('resetMastery').onclick = () => {
+  if (confirm('Reset all spelling progress?')) {
+    mastery = {};
+    saveMastery();
+    startSpelling(false);
+  }
+};
+$('reviewMastered').onclick = () => startSpelling(true);
+
+$('playDict').onclick = () => {
+  const list = filtered.length ? filtered : allWords;
+  if (list[dictIndex]) speak(list[dictIndex].german, 0.8);
+};
+$('checkDict').onclick = checkDict;
+$('dictAnswer').addEventListener('keydown', e => { if (e.key === 'Enter') checkDict(); });
+$('showDict').onclick = () => {
+  const list = filtered.length ? filtered : allWords;
+  if (!list[dictIndex]) return;
+  const w = list[dictIndex];
+  $('dictFeedback').innerHTML = `<span class="good">${w.german}</span><br><small>${w.sinhala} • ${w.english}</small>`;
+  if (w.example_de) $('dictFeedback').innerHTML += `<br><small style="color:var(--muted)">${w.example_de}</small>`;
+};
+$('nextDict').onclick = () => {
+  const list = filtered.length ? filtered : allWords;
+  if (!list.length) return;
+  dictIndex = (dictIndex + 1) % list.length;
+  renderDict();
+};
+
+$('speakSent').onclick = () => {
+  const list = (filtered.length ? filtered : allWords).filter(w => w.example_de);
+  if (list[sentIndex]) speak(list[sentIndex].example_de, 0.82);
+};
+$('speakWordSent').onclick = () => {
+  const list = (filtered.length ? filtered : allWords).filter(w => w.example_de);
+  if (list[sentIndex]) speak(list[sentIndex].german);
+};
+$('nextSent').onclick = () => {
+  const list = (filtered.length ? filtered : allWords).filter(w => w.example_de);
+  if (!list.length) return;
+  sentIndex = (sentIndex + 1) % list.length;
+  renderSent();
+};
+$('prevSent').onclick = () => {
+  const list = (filtered.length ? filtered : allWords).filter(w => w.example_de);
+  if (!list.length) return;
+  sentIndex = (sentIndex - 1 + list.length) % list.length;
+  renderSent();
+};
+$('shuffleSent').onclick = () => {
+  const list = (filtered.length ? filtered : allWords).filter(w => w.example_de);
+  if (!list.length) return;
+  sentIndex = Math.floor(Math.random() * list.length);
+  renderSent();
+};
+
+// Keyboard navigation for flash
+document.addEventListener('keydown', e => {
+  if (currentMode !== 'flash') return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowRight') $('nextBtn').click();
+  if (e.key === 'ArrowLeft') $('prevBtn').click();
+  if (e.key === ' ') { e.preventDefault(); flip(); }
+});
+
+init();
+</script>
+</body>
+</html>
