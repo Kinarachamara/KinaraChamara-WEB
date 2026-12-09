@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6366f1">
+<title>Base64 Encoder — Kinara Chamara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+<style>
+.base64-box{max-width:720px;margin:40px auto;padding:25px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.base64-box textarea{width:100%;min-height:120px;padding:15px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;font-family:monospace;font-size:14px;resize:vertical;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.actions button{padding:11px 18px;border:none;border-radius:9px;background:var(--accent);color:white;cursor:pointer;font-size:14px}
+.actions button:hover{opacity:.9}
+.actions button.secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
+#result{overflow-wrap:anywhere;white-space:pre-wrap;padding:15px;background:var(--bg);border:1px solid var(--border);border-radius:10px;min-height:60px;font-family:monospace;font-size:13px;line-height:1.5;max-height:180px;overflow-y:auto}
+.message{font-size:13px;margin:12px 0;min-height:20px}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><div class="logo-mark">K</div><span>Kinara Chamara</span></a>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../tools.html" class="active">Tools</a>
+    </nav>
+    <div class="header-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+      <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="page-header">
+    <h1>Base64 Encoder <span style="color:var(--accent)">.</span></h1>
+    <p>Encode & decode text easily.</p>
+  </div>
+  <div class="base64-box">
+    <h3>Enter Your Text</h3>
+    <textarea id="input" placeholder="Type or paste your text here..."></textarea>
+    <div class="actions">
+      <button onclick="encodeText()">Encode</button>
+      <button onclick="decodeText()">Decode</button>
+      <button class="secondary" onclick="clearAll()">Clear</button>
+      <button class="secondary" onclick="copyResult()">Copy</button>
+    </div>
+    <h3>Result</h3>
+    <div id="result">Your result will appear here...</div>
+    <p class="message" id="message"></p>
+    <div class="actions" style="margin-top:20px">
+      <button class="secondary" onclick="location.href='../tools.html'">← Back to Tools</button>
+    </div>
+  </div>
+</div>
+<script src="../js/footer.js"></script>
+<script>
+function showMessage(t,err){const el=document.getElementById('message');el.textContent=t;el.style.color=err?'#e74c3c':'var(--accent)';}
+function encodeText(){
+  try{
+    const input=document.getElementById('input').value;
+    if(!input){showMessage('Please enter some text first.',true);return;}
+    const bytes=new TextEncoder().encode(input);
+    let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));
+    document.getElementById('result').textContent=btoa(binary);
+    showMessage('✓ Encoded successfully!');
+  }catch(e){showMessage('✕ Encoding failed.',true);}
+}
+function decodeText(){
+  try{
+    const input=document.getElementById('input').value.trim();
+    if(!input){showMessage('Please enter Base64 text to decode.',true);return;}
+    const binary=atob(input);
+    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+    document.getElementById('result').textContent=new TextDecoder().decode(bytes);
+    showMessage('✓ Decoded successfully!');
+  }catch(e){showMessage('✕ Invalid Base64!',true);}
+}
+function clearAll(){
+  document.getElementById('input').value='';
+  document.getElementById('result').textContent='Your result will appear here...';
+  showMessage('');
+}
+function copyResult(){
+  const t=document.getElementById('result').textContent;
+  if(t==='Your result will appear here...')return;
+  navigator.clipboard.writeText(t).then(()=>showMessage('✓ Copied!')).catch(()=>showMessage('Unable to copy.',true));
+}
+</script>
+</body>
+</html>
