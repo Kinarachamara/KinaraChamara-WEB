@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6366f1">
+<title>German Daily Words — Kinara Chamara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+<style>
+.german-page{max-width:720px;margin:0 auto;padding-bottom:40px}
+.back-link{display:inline-flex;gap:6px;margin-bottom:12px;color:var(--text-secondary);text-decoration:none;font-size:.9rem;font-weight:500}
+.back-link:hover{color:var(--accent)}
+.flash{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;text-align:center;min-height:220px;cursor:pointer;margin:16px 0;box-shadow:var(--shadow)}
+.flash .word{font-size:clamp(2rem,7vw,3rem);font-weight:800;margin:12px 0}
+.flash .meta{color:var(--muted);font-size:.85rem}
+.flash .mean{font-size:1.4rem;font-weight:700;margin-top:10px}
+.flash .eng{color:var(--accent);margin-top:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.actions button{padding:11px 18px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font:inherit;font-weight:600}
+.actions button.primary{background:var(--accent);color:#fff;border-color:transparent}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.toolbar input,.toolbar select{flex:1;min-width:140px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 16px;text-align:center;min-width:90px}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}
+.stat span{font-size:.75rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><div class="logo-mark">K</div><span>Kinara Chamara</span></a>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../tools.html" class="active">Tools</a>
+    </nav>
+    <div class="header-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+      <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<main class="wrap german-page">
+  <a href="../tools.html" class="back-link">← Back to Tools</a>
+  <div class="page-header">
+    <h1>🇩🇪 German Daily Words</h1>
+    <p>දෛනික ජර්මන් වචන · Sinhala + English · Tap card to flip</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="statTotal">0</b><span>Total</span></div>
+    <div class="stat"><b id="statIdx">0</b><span>Current</span></div>
+  </div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search German / English / සිංහල...">
+    <select id="category"><option value="all">All categories</option></select>
+  </div>
+  <div class="flash" id="card" role="button" tabindex="0">
+    <div class="meta" id="catLabel"></div>
+    <div class="word" id="german">Loading...</div>
+    <div id="back" style="display:none">
+      <div class="mean" id="sinhala"></div>
+      <div class="eng" id="english"></div>
+    </div>
+    <div class="meta" id="hint">Tap to reveal meaning</div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="flipBtn">Show meaning</button>
+    <button id="speakBtn">🔊 Hear</button>
+    <button id="prevBtn">← Prev</button>
+    <button id="nextBtn">Next →</button>
+    <button id="shuffleBtn">↻ Shuffle</button>
+  </div>
+</main>
+<script src="../js/footer.js"></script>
+<script>
+let allWords=[], filtered=[], index=0, revealed=false;
+const $=id=>document.getElementById(id);
+async function init(){
+  try{
+    const res=await fetch('./words.json');
+    allWords=await res.json();
+    const cats=[...new Set(allWords.map(w=>w.category))].sort();
+    cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;$('category').appendChild(o);});
+    $('statTotal').textContent=allWords.length;
+    applyFilter();
+    if('speechSynthesis' in window) speechSynthesis.getVoices();
+  }catch(e){$('german').textContent='Could not load words.json'; console.error(e);}
+}
+function applyFilter(){
+  const q=$('search').value.trim().toLowerCase();
+  const cat=$('category').value;
+  filtered=allWords.filter(w=>{
+    const matchCat=cat==='all'||w.category===cat;
+    const matchQ=!q||[w.german,w.english,w.sinhala,w.category].some(v=>(v||'').toLowerCase().includes(q));
+    return matchCat&&matchQ;
+  });
+  index=0; render();
+}
+function render(){
+  if(!filtered.length){$('german').textContent='No words';$('back').style.display='none';return;}
+  const w=filtered[index]; revealed=false;
+  $('statIdx').textContent=(index+1)+'/'+filtered.length;
+  $('catLabel').textContent=w.category||'';
+  $('german').textContent=w.german;
+  $('sinhala').textContent=w.sinhala;
+  $('english').textContent=w.english;
+  $('back').style.display='none';
+  $('hint').style.display='block';
+  $('hint').textContent='Tap to reveal meaning';
+  $('flipBtn').textContent='Show meaning';
+}
+function flip(){
+  if(!filtered.length)return;
+  revealed=!revealed;
+  $('back').style.display=revealed?'block':'none';
+  $('hint').style.display=revealed?'none':'block';
+  $('flipBtn').textContent=revealed?'Hide meaning':'Show meaning';
+}
+function speak(text){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='de-DE'; u.rate=0.85;
+  const de=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('de'));
+  if(de) u.voice=de;
+  speechSynthesis.speak(u);
+}
+$('card').onclick=flip;
+$('flipBtn').onclick=flip;
+$('speakBtn').onclick=()=>{if(filtered[index]) speak(filtered[index].german);};
+$('prevBtn').onclick=()=>{if(!filtered.length)return; index=(index-1+filtered.length)%filtered.length; render();};
+$('nextBtn').onclick=()=>{if(!filtered.length)return; index=(index+1)%filtered.length; render();};
+$('shuffleBtn').onclick=()=>{if(!filtered.length)return; index=Math.floor(Math.random()*filtered.length); render();};
+$('search').oninput=applyFilter;
+$('category').onchange=applyFilter;
+init();
+</script>
+</body>
+</html>
