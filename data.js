@@ -343,9 +343,9 @@ const classData = [
             links: [
               { type: "pending", label: "▶ Video", url: "" },
               {
-                type: "pending",
-                label: "📄 Morning Paper 14",
-                url: ""
+                type: "pdf",
+                label: "📄 Number System Free Semina Tute.Pdf",
+                url: "https://drive.google.com/file/d/1sRUA6NcKydT35_XqH2l9-4OV4Vg11sUT/view?usp=drive_link"
               },
             ]
           },
