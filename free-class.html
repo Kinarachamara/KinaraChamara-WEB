@@ -35,12 +35,10 @@
 </header>
 
 <main>
-  <!-- Home: subject grid -->
   <section id="homePage" class="page active">
     <div class="subject-grid" id="subjectGrid"></div>
   </section>
 
-  <!-- Subject detail -->
   <section id="subjectPage" class="page">
     <div class="page-header">
       <div class="page-title">
@@ -51,7 +49,6 @@
     <div class="recording-list" id="recordingList"></div>
   </section>
 
-  <!-- Single item -->
   <section id="itemPage" class="page">
     <div class="page-header">
       <div class="page-title">
@@ -66,6 +63,15 @@
 <footer class="site-footer">© 2026 Kinara Chamara · Kinara LMS / Kinarachamara LMS • 2027 A/L Students • Progress automatically saved</footer>
 <script src="data.js"></script>
 <script src="js/free-class-app.js"></script>
+<script>
+(function(){
+  const photos=["profiles/pic1.jpg","profiles/pic2.jpg","profiles/pic3.jpg","profile.jpg"];
+  const pick=photos[Math.floor(Math.random()*photos.length)];
+  let l=document.querySelector('link[rel="icon"]');
+  if(!l){l=document.createElement("link");l.rel="icon";document.head.appendChild(l);}
+  l.type="image/jpeg";l.href=pick;
+})();
+</script>
 <script src="js/snow.js"></script>
 </body>
 </html>

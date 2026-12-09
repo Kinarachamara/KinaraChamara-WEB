@@ -1,4 +1,25 @@
 document.addEventListener("DOMContentLoaded", () => {
+
+  // ===== Dynamic favicon from random profile photo =====
+  (function setRandomFavicon() {
+    const base = location.pathname.includes("/tool/") ? "../" : "";
+    const photos = [
+      base + "profiles/pic1.jpg",
+      base + "profiles/pic2.jpg",
+      base + "profiles/pic3.jpg",
+      base + "profile.jpg"
+    ];
+    const pick = photos[Math.floor(Math.random() * photos.length)];
+    let link = document.querySelector('link[rel="icon"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.type = "image/jpeg";
+    link.href = pick;
+  })();
+
   // ===== Footer =====
   const footer = document.createElement("footer");
   footer.className = "site-footer";
@@ -46,11 +67,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function initSnow() {
-    // Density based on screen size + random variation
     const baseDensity = (width * height) / 8500;
-    const randomFactor = 0.75 + Math.random() * 0.5; // 0.75 → 1.25
+    const randomFactor = 0.75 + Math.random() * 0.5;
     const count = Math.min(Math.floor(baseDensity * randomFactor), 140);
-
     snowflakes = Array.from({ length: count }, createSnowflake);
   }
 
@@ -68,8 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
     flake.swing += flake.swingSpeed;
     flake.x += Math.sin(flake.swing) * flake.wobble + flake.wind;
     flake.y += flake.speed;
-
-    // recycle when it goes off screen
     if (flake.y > height + 12) {
       flake.y = -12 - Math.random() * 40;
       flake.x = Math.random() * width;
@@ -89,12 +106,10 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(animate);
   }
 
-  // Initialize
   resize();
   initSnow();
   animate();
 
-  // Handle resize
   let resizeTimeout;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimeout);
