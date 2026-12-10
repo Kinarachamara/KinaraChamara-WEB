@@ -341,7 +341,7 @@ const classData = [
             num: "15",
             title: "Revision Day 15 (2026-12-08)",
             links: [
-              { type: "pending", label: "▶ Video", url: "" },
+              { type: "video", label: "▶ Video", url: "https://youtu.be/6odSkxruHuA?si=ZaJMx44lZ-Zkbf0x" },
               {
                 type: "pdf",
                 label: "📄 Number System Free Semina Tute.Pdf",
