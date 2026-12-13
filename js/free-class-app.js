@@ -1,5 +1,4 @@
 const STORAGE_KEY = "al2027_progress";
-const THEME_KEY = "al2027_theme";
 let currentSubjectId = null;
 
 function loadProgress() {
@@ -229,32 +228,9 @@ function handleHash() {
   else openSubject(index, true);
 }
 
-/* Theme is handled by js/theme.js (shared with portfolio).
-   Keep these only as fallback if theme.js is missing. */
-function toggleTheme() {
-  if (typeof window.toggleTheme === "function" && window.toggleTheme !== toggleTheme) {
-    return window.toggleTheme();
-  }
-  const html = document.documentElement;
-  const current = html.getAttribute("data-theme");
-  const next = current === "dark" ? "light" : "dark";
-  html.setAttribute("data-theme", next === "dark" ? "dark" : "");
-  localStorage.setItem(THEME_KEY, next);
-  document.querySelectorAll(".theme-btn, .theme-toggle").forEach((btn) => {
-    btn.textContent = next === "dark" ? "☀️" : "🌙";
-  });
-}
-function initThemeFallback() {
-  if (document.documentElement.hasAttribute("data-theme") || localStorage.getItem(THEME_KEY)) return;
-  const saved = localStorage.getItem(THEME_KEY) || "dark";
-  document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "");
-  document.querySelectorAll(".theme-btn, .theme-toggle").forEach((btn) => {
-    btn.textContent = saved === "dark" ? "☀️" : "🌙";
-  });
-}
+// Theme is handled only by js/theme.js (do not redeclare THEME_KEY / toggleTheme here)
 
 document.addEventListener("DOMContentLoaded", () => {
-  initThemeFallback();
   if (typeof classData === "undefined") {
     const grid = document.getElementById("subjectGrid");
     if (grid) grid.innerHTML = `<div class="empty">data.js not loaded. Please add your data.js file next to free-class.html.</div>`;
