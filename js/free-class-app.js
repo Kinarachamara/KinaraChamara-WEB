@@ -1,4 +1,3 @@
-
 const STORAGE_KEY = "al2027_progress";
 const THEME_KEY = "al2027_theme";
 let currentSubjectId = null;
@@ -59,7 +58,7 @@ function renderHome() {
     const { total, done } = getSubjectProgress(subject);
     const pillClass = total > 0 && done === total ? "done" : "";
     const pillText = total === 0 ? "No items" : `${done}/${total} done`;
-    const color = subject.color || "#3b82f6";
+    const color = subject.color || "#6366f1";
     const icon = subject.icon || "📚";
     return `
       <div class="subject-card" onclick="openSubject(${index})" style="--card-accent:${color}">
@@ -108,7 +107,7 @@ function openSingleItem(subjectId, itemId, fromHash = false) {
   if (descEl) descEl.textContent = `${subject.icon || ""} ${subject.title}`;
   const progress = loadProgress();
   const isDone = !!progress[item.id];
-  const accent = subject.color || "#3b82f6";
+  const accent = subject.color || "#6366f1";
   const resourcesHtml = (item.links || []).map(link => {
     const cls = resourceClass(link.type);
     const icon = resourceIcon(link.type);
@@ -229,29 +228,33 @@ function handleHash() {
   if (itemId) openSingleItem(subjectId, itemId, true);
   else openSubject(index, true);
 }
+
+/* Theme is handled by js/theme.js (shared with portfolio).
+   Keep these only as fallback if theme.js is missing. */
 function toggleTheme() {
+  if (typeof window.toggleTheme === "function" && window.toggleTheme !== toggleTheme) {
+    return window.toggleTheme();
+  }
   const html = document.documentElement;
   const current = html.getAttribute("data-theme");
   const next = current === "dark" ? "light" : "dark";
   html.setAttribute("data-theme", next === "dark" ? "dark" : "");
   localStorage.setItem(THEME_KEY, next);
-  const btn = document.querySelector(".theme-btn");
-  if (btn) btn.textContent = next === "dark" ? "☀️" : "🌙";
+  document.querySelectorAll(".theme-btn, .theme-toggle").forEach((btn) => {
+    btn.textContent = next === "dark" ? "☀️" : "🌙";
+  });
 }
-function initTheme() {
+function initThemeFallback() {
+  if (document.documentElement.hasAttribute("data-theme") || localStorage.getItem(THEME_KEY)) return;
   const saved = localStorage.getItem(THEME_KEY) || "dark";
-  if (saved === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    const btn = document.querySelector(".theme-btn");
-    if (btn) btn.textContent = "☀️";
-  } else {
-    document.documentElement.setAttribute("data-theme", "");
-    const btn = document.querySelector(".theme-btn");
-    if (btn) btn.textContent = "🌙";
-  }
+  document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "");
+  document.querySelectorAll(".theme-btn, .theme-toggle").forEach((btn) => {
+    btn.textContent = saved === "dark" ? "☀️" : "🌙";
+  });
 }
+
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
+  initThemeFallback();
   if (typeof classData === "undefined") {
     const grid = document.getElementById("subjectGrid");
     if (grid) grid.innerHTML = `<div class="empty">data.js not loaded. Please add your data.js file next to free-class.html.</div>`;
