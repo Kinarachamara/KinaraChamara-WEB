@@ -9,6 +9,7 @@
 <meta name="keywords" content="Kinara LMS, Kinarachamara LMS, 2027 A/L, ET Classes, ICT Classes, SFT Classes">
 <meta name="author" content="Kinara / Kinarachamara LMS">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6366f1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kinara LMS | Kinarachamara LMS - 2027 A/L ET ICT SFT Classes">
 <meta property="og:description" content="2027 A/L ET, ICT, SFT complete class recordings, papers and resources.">
@@ -16,8 +17,9 @@
 <meta property="og:url" content="https://kinarachamara.com/free-class.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/free-class.css">
+<script src="js/theme.js"></script>
 </head>
 <body>
 <header>
@@ -29,7 +31,7 @@
     </div>
     <div class="header-actions">
       <a href="index.html" class="home-link">← Portfolio</a>
-      <button class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <button class="theme-toggle theme-btn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
     </div>
   </div>
 </header>
@@ -41,6 +43,7 @@
 
   <section id="subjectPage" class="page">
     <div class="page-header">
+      <button class="back-btn" type="button" onclick="goHome()" aria-label="Back">←</button>
       <div class="page-title">
         <h2 id="subjectTitle">Subject</h2>
         <p id="subjectDescription">Recordings & Resources</p>
@@ -51,6 +54,7 @@
 
   <section id="itemPage" class="page">
     <div class="page-header">
+      <button class="back-btn" type="button" onclick="history.back()" aria-label="Back">←</button>
       <div class="page-title">
         <h2 id="itemPageTitle">Item</h2>
         <p id="itemPageDesc">Details</p>
@@ -72,6 +76,5 @@
   l.type="image/jpeg";l.href=pick;
 })();
 </script>
-<script src="js/snow.js"></script>
 </body>
 </html>
