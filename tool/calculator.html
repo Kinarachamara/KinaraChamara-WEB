@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6366f1">
+<meta name="description" content="Glass Calculator — modern calculator by Kinara Chamara">
+<title>Glass Calculator — Kinara Chamara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+<style>
+.calc-page {
+  max-width: 420px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+.back-link {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.back-link:hover { color: var(--accent); }
+
+.calculator {
+  position: relative;
+  width: 100%;
+  padding: 22px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow), 0 0 40px rgba(99, 102, 241, 0.12);
+}
+
+[data-theme="dark"] .calculator {
+  background: rgba(12, 18, 32, 0.72);
+  box-shadow: var(--shadow), 0 0 50px rgba(99, 102, 241, 0.2);
+}
+
+.display {
+  height: 78px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 90%, #000), color-mix(in srgb, var(--accent) 18%, transparent));
+  color: var(--text);
+  font-size: clamp(28px, 8vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 18px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .display {
+  background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(34, 211, 238, 0.14));
+  color: #d9faff;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.buttons button {
+  height: 62px;
+  border: none;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--card) 70%, var(--bg));
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .15s, background .2s, box-shadow .2s;
+}
+
+.buttons button:hover {
+  transform: translateY(-2px);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.buttons button:active {
+  transform: scale(.95);
+}
+
+/* AC, DEL */
+.buttons button.pink {
+  background: color-mix(in srgb, #ec4899 18%, var(--card));
+  color: #ec4899;
+  border-color: color-mix(in srgb, #ec4899 35%, var(--border));
+}
+.buttons button.pink:hover {
+  background: color-mix(in srgb, #ec4899 28%, var(--card));
+}
+
+/* operators */
+.buttons button.operator {
+  background: color-mix(in srgb, var(--accent-2) 14%, var(--card));
+  color: var(--accent-2);
+  border-color: color-mix(in srgb, var(--accent-2) 30%, var(--border));
+}
+.buttons button.operator:hover {
+  background: color-mix(in srgb, var(--accent-2) 22%, var(--card));
+}
+
+/* equals */
+.buttons button.equal {
+  background: var(--gradient);
+  color: #fff;
+  border: none;
+  font-size: 26px;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+.buttons button.equal:hover {
+  box-shadow: 0 0 28px rgba(99, 102, 241, 0.5), inset 0 1px rgba(255,255,255,.35);
+  transform: translateY(-2px);
+}
+
+.buttons button.zero {
+  grid-column: span 2;
+}
+
+.buttons button.decimal {
+  color: var(--accent-2);
+}
+
+.hint {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 400px) {
+  .buttons { gap: 10px; }
+  .buttons button { height: 56px; font-size: 18px; }
+  .display { height: 68px; font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><div class="logo-mark">K</div><span>Kinara Chamara</span></a>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../tools.html" class="active">Tools</a>
+    </nav>
+    <div class="header-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+      <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap calc-page">
+  <a href="../tools.html" class="back-link">← Back to Tools</a>
+  <div class="page-header">
+    <h1>Glass Calculator <span style="color:var(--accent)">.</span></h1>
+    <p>Clean glass-style calculator with keyboard support.</p>
+  </div>
+
+  <div class="calculator">
+    <div class="display" id="display" aria-live="polite">0</div>
+
+    <div class="buttons">
+      <button class="pink" type="button" onclick="clearAll()">AC</button>
+      <button class="pink" type="button" onclick="del()">DEL</button>
+      <button class="operator" type="button" onclick="press('%')">%</button>
+      <button class="operator" type="button" onclick="press('/')">/</button>
+
+      <button type="button" onclick="press('7')">7</button>
+      <button type="button" onclick="press('8')">8</button>
+      <button type="button" onclick="press('9')">9</button>
+      <button class="operator" type="button" onclick="press('*')">*</button>
+
+      <button type="button" onclick="press('4')">4</button>
+      <button type="button" onclick="press('5')">5</button>
+      <button type="button" onclick="press('6')">6</button>
+      <button class="operator" type="button" onclick="press('-')">−</button>
+
+      <button type="button" onclick="press('1')">1</button>
+      <button type="button" onclick="press('2')">2</button>
+      <button type="button" onclick="press('3')">3</button>
+      <button class="operator" type="button" onclick="press('+')">+</button>
+
+      <button class="zero" type="button" onclick="press('0')">0</button>
+      <button class="decimal" type="button" onclick="press('.')">.</button>
+      <button class="equal" type="button" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <p class="hint">Keyboard: numbers · + − * / % · Enter = · Backspace · Esc</p>
+</main>
+
+<script src="../js/footer.js"></script>
+<script>
+let display = document.getElementById('display');
+let expression = '';
+
+function press(value) {
+  // Prevent consecutive operators (simple guard)
+  const ops = '+-*/.%';
+  if (expression === '' && ops.includes(value) && value !== '-') {
+    return;
+  }
+  if (ops.includes(value) && ops.includes(expression.slice(-1))) {
+    expression = expression.slice(0, -1) + value;
+  } else {
+    expression += value;
+  }
+  display.textContent = expression;
+}
+
+function clearAll() {
+  expression = '';
+  display.textContent = '0';
+}
+
+function del() {
+  expression = expression.slice(0, -1);
+  display.textContent = expression || '0';
+}
+
+function calculate() {
+  try {
+    if (!expression) return;
+    // % → /100
+    let safe = expression.replace(/%/g, '/100');
+    // Only allow safe characters
+    if (!/^[0-9+\-*/.()\s]+$/.test(safe)) {
+      throw new Error('Invalid');
+    }
+    let result = Function('"use strict"; return (' + safe + ')')();
+    if (!isFinite(result)) throw new Error('Invalid');
+    expression = String(Math.round(result * 1e8) / 1e8);
+    display.textContent = expression;
+  } catch {
+    display.textContent = 'Error';
+    expression = '';
+  }
+}
+
+// Keyboard support
+document.addEventListener('keydown', e => {
+  if (/^[0-9+\-*/.%]$/.test(e.key)) {
+    e.preventDefault();
+    press(e.key);
+  }
+  if (e.key === 'Enter' || e.key === '=') {
+    e.preventDefault();
+    calculate();
+  }
+  if (e.key === 'Backspace') {
+    e.preventDefault();
+    del();
+  }
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    clearAll();
+  }
+});
+
+// Mobile menu
+document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.querySelector('.nav');
+  if (menuBtn && nav) menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
