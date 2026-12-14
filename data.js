@@ -1403,6 +1403,23 @@ const classData = [
           ]
         },
         {
+          id: "upulweerasinghe-P052",
+          num: "P52",
+          title: "2027 AL - Timing Paper No. 52",
+          links: [
+            {
+              type: "video",
+              label: "2027 - SFT | Timing Paper 52- Discussion | Upul Weerasinghe",
+              url: "https://youtu.be/rF3SBRs0Ap8?si=JKyDymXcnjPzRDW5"
+            },
+           {
+              type: "pdf",
+              label: "Paper No52 .pdf",
+              url: "https://drive.google.com/file/d/14Fs21Tzw6wzaSiqyYy0X8x4sPLkwjY6f/view?usp=sharing"
+            }
+          ]
+        },
+        {
           id: "upulweerasinghe-V008",
           num: "08",
           title: "2027 AL - තාපය - Day 03 (2026/11/27) ",
