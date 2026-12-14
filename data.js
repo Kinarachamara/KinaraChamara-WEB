@@ -1451,7 +1451,7 @@ const classData = [
             {
               type: "video",
               label: "2027 - SFT | තාපය - Day 04 | Upul Weerasinghe",
-              url: "https://www.youtube.com/live/YtAWFNu4wIg?si=DM23IaKI87M202Pa"
+              url: "https://www.youtube.com/live/YtAWFNu4wIg?si=NfpmhKmna9VHUWRa&t=1440"
             }
           ]
         },
