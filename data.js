@@ -1431,6 +1431,30 @@ const classData = [
             }
           ]
         },
+        {
+          id: "upulweerasinghe-V009",
+          num: "09",
+          title: "2027 AL - විද්‍යුතය - Day 04 (2026/12/04) ",
+          links: [
+            {
+              type: "video",
+              label: "2027 - SFT | විද්‍යුතය - Day 04 | Upul Weerasinghe",
+              url: "https://www.youtube.com/live/JxximwmWKSM?si=478C9HN_n02a4P3a"
+            }
+          ]
+        },
+        {
+          id: "upulweerasinghe-V010",
+          num: "10",
+          title: "2027 AL - තාපය - Day 04 (2026/12/04) ",
+          links: [
+            {
+              type: "video",
+              label: "2027 - SFT | තාපය - Day 04 | Upul Weerasinghe",
+              url: "https://www.youtube.com/live/YtAWFNu4wIg?si=DM23IaKI87M202Pa"
+            }
+          ]
+        },
       ]
     }
   ]
