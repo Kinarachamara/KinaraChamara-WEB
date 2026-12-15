@@ -647,9 +647,9 @@ const classData = [
             title: "IRC Paper No. 14 ",
             links: [
               {
-                type: "pending",
+                type: "pdf",
                 label: "📄 IRC Paper No. 14",
-                url: ""
+                url: "https://drive.google.com/file/d/1ud2wE0sdeRwaQ_5DkboFMP9ZtaAjMGIn/view?usp=drive_link"
               },
               { type: "pending", label: "▶ Discussion", url: "" },
               {
