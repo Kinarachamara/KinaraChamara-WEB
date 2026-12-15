@@ -633,7 +633,7 @@ const classData = [
                 label: "📄 IRC Paper No. 13",
                 url: "https://drive.google.com/file/d/1t9aQIoG30zjsOrh6APMxVV6o_byqEoFI/view?usp=drive_link"
               },
-              { type: "pending", label: "▶ Discussion", url: "" },
+              { type: "pdf", label: "Discussion IRC paper no.13 Presentation.pdf", url: "https://drive.google.com/file/d/1-ZOV__PUiV72PPTebXUl92bBD5bHB2DG/view?usp=drive_link" },
               {
                 type: "pending",
                 label: "✅ Marking",
@@ -644,7 +644,7 @@ const classData = [
           {
             id: "ictp-14",
             num: "14",
-            title: "IRC Paper No. 14 ",
+            title: "IRC Paper No. 14 (2026-12-15)",
             links: [
               {
                 type: "pdf",
