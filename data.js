@@ -356,9 +356,9 @@ const classData = [
             links: [
               { type: "pending", label: "▶ Video", url: "" },
               {
-                type: "pending",
-                label: "📄 Morning Paper 15",
-                url: ""
+                type: "pdf",
+                label: "📄 Morning Paper 14",
+                url: "https://drive.google.com/file/d/133U6_v1-l3ycLd1BQXO_gnnGzds-xZ0t/view?usp=drive_link"
               },
             ]
           },
