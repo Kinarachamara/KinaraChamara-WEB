@@ -651,11 +651,11 @@ const classData = [
                 label: "📄 IRC Paper No. 14",
                 url: "https://drive.google.com/file/d/1ud2wE0sdeRwaQ_5DkboFMP9ZtaAjMGIn/view?usp=drive_link"
               },
-              { type: "pending", label: "▶ Discussion", url: "" },
+              { type: "pdf", label: "Discussion IRC paper no.14 Presentation.pdf", url: "https://drive.google.com/file/d/1JQGqIgjnV6M9Y4_oAYxsOt8MW4gW2jpH/view?usp=drive_link" },
               {
-                type: "pending",
+                type: "pdf",
                 label: "✅ Marking",
-                url: ""
+                url: "https://drive.google.com/file/d/1RYUzg2R-6n7D4rjzmvMEZ5k8n1Q5CDFy/view?usp=drive_link"
               }
             ]
           },
